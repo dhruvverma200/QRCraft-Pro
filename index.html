@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>QRcraft Pro by Shoury Verma — 20+ Tools, 30 Templates</title>
+<meta name="description" content="20+ specialized QR tools + 30 stunning design templates. Built by Shoury Verma. Generate beautiful QR codes for any business in seconds."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+/* =====================================================
+   ROOT
+===================================================== */
+:root{
+  --bg:#04060d;--surface:#090c18;--card:rgba(255,255,255,.04);
+  --border:rgba(255,255,255,.08);--accent:#00FFB2;--accent2:#6C47FF;
+  --accent3:#FF3D6E;--accent4:#FFB020;--text:#EDF0FF;--muted:#606880;
+  --radius:18px;--ease:cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
+h1,h2,h3,h4{font-family:'Syne',sans-serif;line-height:1.15}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:3px}
+ 
+/* =====================================================
+   LAYOUT
+===================================================== */
+.container{max-width:1240px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+section{padding:96px 0}
+.text-center{text-align:center}
+.tag{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:5px 14px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);margin-bottom:18px}
+.section-title{font-size:clamp(24px,4vw,44px);font-weight:800;margin-bottom:12px}
+.section-sub{color:var(--muted);max-width:520px;font-size:15.5px;margin:0 auto 52px}
+.glass{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);backdrop-filter:blur(14px)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in-view{opacity:1;transform:none}
+ 
+/* Buttons */
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#000;border:none;padding:13px 30px;border-radius:999px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:transform .22s var(--ease),box-shadow .22s var(--ease);display:inline-block}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,255,178,.25)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:13px 30px;border-radius:999px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;cursor:pointer;transition:background .2s,border-color .2s;display:inline-block}
+.btn-ghost:hover{background:var(--card);border-color:rgba(255,255,255,.18)}
+ 
+/* =====================================================
+   NAV
+===================================================== */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;padding:15px 0;background:rgba(4,6,13,.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:background .3s}
+.nav-inner{max-width:1240px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;display:flex;align-items:center;gap:9px}
+.logo-box{width:31px;height:31px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:8px;display:grid;place-items:center}
+.logo-box svg{width:16px;height:16px;fill:#000}
+.nav-links{display:flex;gap:26px;list-style:none;align-items:center}
+.nav-links a{color:var(--muted);font-size:13px;font-weight:500;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-cta{background:linear-gradient(135deg,var(--accent),var(--accent2))!important;color:#000!important;padding:8px 18px;border-radius:999px;font-weight:600!important}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.ham span{display:block;width:21px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
+.mob-nav{display:none;position:fixed;top:62px;left:0;right:0;background:rgba(4,6,13,.98);border-bottom:1px solid var(--border);padding:18px 24px;z-index:299;flex-direction:column;gap:14px}
+.mob-nav.open{display:flex}
+.mob-nav a{color:var(--muted);font-size:14.5px;padding:7px 0;border-bottom:1px solid var(--border)}
+@media(max-width:900px){.nav-links{display:none}.ham{display:flex}}
+ 
+/* =====================================================
+   HERO
+===================================================== */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:90px;position:relative;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(110px);animation:drift 18s ease-in-out infinite alternate;z-index:0}
+.b1{width:550px;height:550px;background:rgba(0,255,178,.09);top:-130px;left:-180px}
+.b2{width:440px;height:440px;background:rgba(108,71,255,.11);top:60px;right:-110px;animation-delay:-7s}
+.b3{width:340px;height:340px;background:rgba(255,61,110,.08);bottom:-80px;left:38%;animation-delay:-13s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-28px) scale(1.06)}100%{transform:translate(-18px,50px) scale(.93)}}
+.hero-c{position:relative;z-index:1;text-align:center;max-width:860px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,255,178,.07);border:1px solid rgba(0,255,178,.2);padding:6px 16px;border-radius:999px;font-size:12px;color:var(--accent);margin-bottom:26px}
+.hero-badge .dot{width:7px;height:7px;background:var(--accent);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+.hero-title{font-size:clamp(36px,7vw,76px);font-weight:800;line-height:1.04;margin-bottom:20px}
+.grad{background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 50%,var(--accent3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:16.5px;color:var(--muted);max-width:480px;margin:0 auto 38px;font-weight:300}
+.hero-acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero-stats{display:flex;justify-content:center;gap:40px;margin-top:60px;padding-top:40px;border-top:1px solid var(--border);flex-wrap:wrap}
+.stat-n{font-family:'Syne',sans-serif;font-size:27px;font-weight:800}
+.stat-l{font-size:11.5px;color:var(--muted);margin-top:3px}
+ 
+/* =====================================================
+   TOOL SECTION
+===================================================== */
+#tools{background:linear-gradient(180deg,transparent,rgba(9,12,24,.6))}
+ 
+/* Tabs */
+.tabs-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:40px}
+.ttab{padding:9px 18px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:500;cursor:pointer;transition:all .2s var(--ease);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ttab:hover{border-color:rgba(255,255,255,.18);color:var(--text)}
+.ttab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#000;font-weight:600}
+.ttab .ti{font-size:14px}
+ 
+/* Panel */
+.tpanel{display:none}
+.tpanel.active{display:block}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:start}
+@media(max-width:780px){.tgrid{grid-template-columns:1fr}}
+.tp{padding:30px 28px}
+.tp h3{font-size:17px;font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.tp h3 .ic{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:12px;color:#000;flex-shrink:0}
+.tbadge{display:inline-flex;align-items:center;gap:5px;background:rgba(0,255,178,.07);border:1px solid rgba(0,255,178,.16);border-radius:7px;padding:4px 10px;font-size:11.5px;color:var(--accent);margin-bottom:14px}
+ 
+/* Form elements */
+label{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:6px;letter-spacing:.03em}
+input[type=text],input[type=url],input[type=email],input[type=tel],input[type=number],input[type=date],select,textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:9px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;padding:10px 14px;outline:none;transition:border-color .18s,box-shadow .18s;margin-bottom:14px}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,255,178,.09)}
+select option{background:var(--surface)}
+textarea{resize:vertical;min-height:80px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:480px){.two-col,.three-col{grid-template-columns:1fr}}
+ 
+/* Color fields */
+.crow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.cf{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:9px;padding:8px 12px;cursor:pointer;transition:border-color .2s}
+.cf:hover{border-color:rgba(255,255,255,.18)}
+.cf input[type=color]{width:26px;height:26px;border:none;border-radius:5px;padding:0;cursor:pointer;background:transparent;margin:0}
+.cf span{font-size:11.5px;color:var(--muted);font-family:monospace}
+ 
+/* Action buttons */
+.tacts{display:flex;gap:9px;flex-wrap:wrap;margin-top:4px}
+.btnG{flex:1;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:9px;color:#000;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;padding:11px 16px;cursor:pointer;transition:transform .18s,box-shadow .18s;min-width:110px}
+.btnG:hover{transform:translateY(-1px);box-shadow:0 7px 22px rgba(0,255,178,.26)}
+.btnC{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:9px;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:12.5px;padding:11px 14px;cursor:pointer;transition:.2s}
+.btnC:hover{background:rgba(255,61,110,.08);border-color:var(--accent3);color:var(--accent3)}
+.btnX{background:rgba(0,255,178,.07);border:1px solid rgba(0,255,178,.2);border-radius:9px;color:var(--accent);font-family:'DM Sans',sans-serif;font-size:12.5px;padding:11px 14px;cursor:pointer;transition:.2s}
+.btnX:hover{background:rgba(0,255,178,.14)}
+ 
+/* QR Preview */
+.qrprev{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:320px;gap:18px;padding:10px}
+.qrph{width:150px;height:150px;border:2px dashed var(--border);border-radius:10px;display:grid;place-items:center;color:var(--muted);font-size:12px;text-align:center;padding:14px}
+.qrph .phi{font-size:30px;margin-bottom:7px}
+.qrbox canvas,.qrbox img{border-radius:8px;box-shadow:0 18px 56px rgba(0,0,0,.55)}
+.dlrow{display:none;flex-direction:column;align-items:center;gap:9px;width:100%}
+.dlrow.show{display:flex}
+.btnDL{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:9px;color:#000;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;padding:10px 24px;cursor:pointer;transition:.2s;width:100%;max-width:200px}
+.btnDL:hover{box-shadow:0 7px 22px rgba(0,255,178,.26);transform:translateY(-1px)}
+.qrmeta{font-size:11px;color:var(--muted)}
+.tdiv{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:16px 0}
+ 
+/* misc tool inputs */
+.menurow{display:grid;grid-template-columns:1fr 80px 32px;gap:7px;align-items:center;margin-bottom:8px}
+.menurow input{margin-bottom:0}
+.btn-ic{width:32px;height:32px;border:1px solid var(--border);border-radius:7px;background:transparent;color:var(--muted);font-size:15px;cursor:pointer;display:grid;place-items:center;transition:.2s;flex-shrink:0}
+.btn-ic:hover{background:rgba(255,61,110,.1);border-color:var(--accent3);color:var(--accent3)}
+.btn-ic.add{color:var(--accent);border-color:rgba(0,255,178,.25)}
+.btn-ic.add:hover{background:rgba(0,255,178,.08)}
+.tog-row{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.tog{width:42px;height:22px;background:var(--border);border-radius:999px;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0}
+.tog.on{background:var(--accent)}
+.tog::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;background:#fff;border-radius:50%;transition:transform .2s}
+.tog.on::after{transform:translateX(20px)}
+.tog-l{font-size:13px;color:var(--muted)}
+.social-row{display:grid;grid-template-columns:34px 1fr;gap:9px;align-items:center;margin-bottom:9px}
+.sico{width:34px;height:34px;border-radius:7px;border:1px solid var(--border);background:var(--card);display:grid;place-items:center;font-size:14px;flex-shrink:0}
+.theme-pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.tp-pill{width:26px;height:26px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:transform .15s,border-color .15s}
+.tp-pill:hover{transform:scale(1.18)}
+.tp-pill.active{border-color:#fff}
+ 
+/* Range slider */
+input[type=range]{-webkit-appearance:none;width:100%;height:4px;background:var(--border);border-radius:2px;outline:none;margin-bottom:14px;padding:0;border:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--accent);border-radius:50%;cursor:pointer}
+.range-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.range-val{font-size:12px;color:var(--accent);font-weight:600}
+ 
+/* =====================================================
+   TEMPLATE GALLERY
+===================================================== */
+#templates{background:rgba(9,12,24,.5)}
+.tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.tpl-card{border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s;position:relative}
+.tpl-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.tpl-card.selected{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent),0 20px 50px rgba(0,255,178,.15)!important}
+.tpl-preview{height:220px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.tpl-canvas-wrap{position:relative}
+.tpl-badge{position:absolute;top:10px;right:10px;font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.06em}
+.tpl-info{padding:14px 16px}
+.tpl-info h4{font-size:14px;font-weight:700;margin-bottom:4px}
+.tpl-info p{font-size:12px;color:var(--muted)}
+.tpl-check{position:absolute;top:10px;left:10px;width:24px;height:24px;border-radius:50%;background:var(--accent);display:none;align-items:center;justify-content:center;font-size:12px;color:#000;font-weight:700}
+.tpl-card.selected .tpl-check{display:flex}
+ 
+/* =====================================================
+   FEATURES
+===================================================== */
+/* ===== EXTRA UI CSS ===== */
+.tpl-filter-btn{padding:8px 18px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:500;cursor:pointer;transition:all .2s var(--ease)}
+.tpl-filter-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,255,178,.06)}
+.tpl-filter-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#000;font-weight:700}
+.qr-download-options{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.qr-download-options button{font-size:11px;padding:6px 12px;border-radius:7px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;transition:.2s;font-family:'DM Sans',sans-serif}
+.qr-download-options button:hover{border-color:var(--accent);color:var(--accent)}
+.adv-panel{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:14px}
+.adv-toggle{display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:13px;color:var(--muted);user-select:none;font-family:'DM Sans',sans-serif}
+.adv-toggle:hover{color:var(--text)}
+.adv-body{display:none;margin-top:12px}
+.adv-body.open{display:block}
+.char-count{font-size:11px;color:var(--muted);text-align:right;margin-top:-10px;margin-bottom:10px}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.testi-card{padding:22px;border-radius:var(--radius);background:rgba(255,255,255,.03);border:1px solid var(--border);transition:.3s}
+.testi-card:hover{border-color:rgba(0,255,178,.2);transform:translateY(-3px)}
+.testi-stars{color:var(--accent4);font-size:13px;margin-bottom:10px}
+.testi-text{font-size:13.5px;color:var(--muted);line-height:1.7;font-style:italic;margin-bottom:14px}
+.testi-author{font-size:13px;font-weight:600}
+.testi-role{font-size:11.5px;color:var(--muted)}
+.faq-item{border-bottom:1px solid var(--border);padding:18px 0;cursor:pointer}
+.faq-q{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600;color:var(--text)}
+.faq-q:hover{color:var(--accent)}
+.faq-a{font-size:13.5px;color:var(--muted);line-height:1.7;padding-top:12px;display:none}
+.faq-a.open{display:block}
+.faq-icon{font-size:18px;transition:.3s;flex-shrink:0}
+.stat-ticker{display:flex;gap:1px;background:var(--border);border-radius:12px;overflow:hidden;margin-bottom:40px}
+.st-box{flex:1;background:var(--surface);padding:22px 16px;text-align:center}
+.st-num{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--accent)}
+.st-lbl{font-size:11px;color:var(--muted);margin-top:3px}
+/* ===== FEATURES SECTION ===== */
+#features{background:rgba(9,12,24,.4)}
+.feat-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.fc{padding:26px 22px;border-radius:var(--radius);transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.fc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.fc:hover{transform:translateY(-4px);box-shadow:0 18px 48px rgba(0,0,0,.4);border-color:rgba(255,255,255,.12)}
+.fc:hover::before{transform:scaleX(1)}
+.fci{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-size:19px;margin-bottom:16px}
+.fc h4{font-size:15.5px;font-weight:700;margin-bottom:7px}
+.fc p{font-size:13px;color:var(--muted);line-height:1.65}
+ 
+ 
+ 
+/* =====================================================
+   ABOUT
+===================================================== */
+#about{background:rgba(9,12,24,.4)}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+@media(max-width:768px){.ag{grid-template-columns:1fr}}
+.avis{border-radius:var(--radius);height:360px;background:linear-gradient(135deg,rgba(0,255,178,.06),rgba(108,71,255,.09));border:1px solid var(--border);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.fqr{width:140px;height:140px;background:#fff;border-radius:12px;padding:10px;display:grid;grid-template-columns:repeat(10,1fr);gap:2px;box-shadow:0 26px 66px rgba(0,0,0,.5);animation:fl 4.5s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.fqr div{border-radius:1px}
+.atxt h2{font-size:clamp(22px,3.5vw,36px);font-weight:800;margin-bottom:14px}
+.atxt p{color:var(--muted);line-height:1.75;margin-bottom:13px}
+ 
+/* =====================================================
+   CONTACT
+===================================================== */
+.cg{display:grid;grid-template-columns:1fr 2fr;gap:42px;align-items:start}
+@media(max-width:768px){.cg{grid-template-columns:1fr}}
+.ci h3{font-size:22px;font-weight:700;margin-bottom:11px}
+.ci p{color:var(--muted);font-size:14px;margin-bottom:22px}
+.cdet{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.cdico{width:34px;height:34px;border-radius:8px;background:var(--card);border:1px solid var(--border);display:grid;place-items:center;font-size:14px;flex-shrink:0}
+.cfwrap{padding:30px}
+.cfwrap h3{font-size:17px;font-weight:700;margin-bottom:18px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:540px){.frow{grid-template-columns:1fr}}
+.fsuccess{display:none;text-align:center;padding:24px}
+.fsuccess.show{display:block}
+.fsuccess .bi{font-size:40px;margin-bottom:12px}
+.fsuccess h4{font-size:18px;font-weight:700;margin-bottom:7px}
+.fsuccess p{color:var(--muted);font-size:13px}
+ 
+/* =====================================================
+   PRIVACY
+===================================================== */
+#privacy{background:rgba(9,12,24,.4)}
+.privwrap{max-width:780px;margin:0 auto;padding:36px 42px}
+.psec{margin-bottom:32px}
+.psec h3{font-size:18px;font-weight:700;margin-bottom:10px;color:var(--accent)}
+.psec p,.psec li{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:7px}
+.psec ul{padding-left:20px}
+ 
+/* =====================================================
+   FOOTER
+===================================================== */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:52px 0 26px}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:40px}
+@media(max-width:768px){.fg{grid-template-columns:1fr 1fr}}
+.fb p{color:var(--muted);font-size:13px;margin-top:12px;max-width:240px;line-height:1.7}
+.fcol h5{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.fcol ul{list-style:none}
+.fcol ul li{margin-bottom:8px}
+.fcol ul li a{color:var(--muted);font-size:13px;transition:color .2s}
+.fcol ul li a:hover{color:var(--text)}
+.fbot{display:flex;justify-content:space-between;align-items:center;padding-top:20px;border-top:1px solid var(--border);flex-wrap:wrap;gap:10px}
+.fbot p{font-size:12px;color:var(--muted)}
+.fsoc{display:flex;gap:9px}
+.fsoc a{width:32px;height:32px;border-radius:7px;background:var(--card);border:1px solid var(--border);display:grid;place-items:center;font-size:13px;transition:.2s}
+.fsoc a:hover{background:rgba(0,255,178,.09);border-color:var(--accent)}
+ 
+/* =====================================================
+   SCREENSHOTS
+===================================================== */
+#screenshots{background:rgba(9,12,24,.5)}
+.ssscroll{display:flex;gap:20px;overflow-x:auto;padding-bottom:16px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.ssc{flex:0 0 270px;border-radius:var(--radius);overflow:hidden;transition:transform .25s}
+.ssc:hover{transform:scale(1.03)}
+.ssscreen{height:170px;display:flex;align-items:center;justify-content:center;position:relative;font-size:48px}
+.ssdots{position:absolute;top:10px;left:11px;display:flex;gap:5px}
+.ssdots span{width:8px;height:8px;border-radius:50%}
+.ssdots span:nth-child(1){background:#ff5f57}
+.ssdots span:nth-child(2){background:#febc2e}
+.ssdots span:nth-child(3){background:#28c840}
+.ssbody{padding:14px 16px}
+.ssbody h4{font-size:13.5px;font-weight:600;margin-bottom:4px}
+.ssbody p{font-size:12px;color:var(--muted)}
+ 
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media(max-width:600px){
+  section{padding:66px 0}
+  .hero-stats{gap:18px}
+  .steps-row::before{display:none}
+}
+ 
+/* How it works */
+.steps-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));position:relative}
+.steps-row::before{content:'';position:absolute;top:36px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--border),var(--border),transparent)}
+.step{text-align:center;padding:14px}
+.stepn{width:52px;height:52px;background:var(--card);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:var(--accent);margin:0 auto 16px;position:relative;z-index:1}
+.step h4{font-size:14.5px;font-weight:700;margin-bottom:7px}
+.step p{font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-box"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="8" height="8" rx="1.5"/><rect x="14" y="2" width="8" height="8" rx="1.5"/><rect x="2" y="14" width="8" height="8" rx="1.5"/><rect x="14" y="14" width="4" height="4" rx=".5"/><rect x="20" y="14" width="2" height="2" rx=".5"/><rect x="20" y="18" width="2" height="4" rx=".5"/><rect x="14" y="20" width="4" height="2" rx=".5"/></svg></div>
+      QRcraft <span style="font-size:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-left:2px">PRO</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#templates">Templates</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#tools" class="nav-cta">Try Free →</a></li>
+    </ul>
+    <div class="ham" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mob-nav" id="mobnav">
+  <a href="#tools" onclick="closeMenu()">🔧 Tools (14)</a>
+  <a href="#templates" onclick="closeMenu()">🎨 Templates (10)</a>
+  <a href="#features" onclick="closeMenu()">✨ Features</a>
+  <a href="#contact" onclick="closeMenu()">📧 Contact</a>
+</div>
+ 
+<!-- HERO -->
+<section id="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="container">
+    <div class="hero-c">
+      <div class="hero-badge"><span class="dot"></span>14 Tools · 10 Templates · 100% Free</div>
+      <h1 class="hero-title">The Ultimate<br/><span class="grad">QR Code Suite</span></h1>
+      <p class="hero-sub">14 specialized QR tools + 10 stunning design templates. Build beautiful QR codes for every business scenario.</p>
+      <div class="hero-acts">
+        <a href="#tools" class="btn-primary">Explore 14 Tools →</a>
+        <a href="#templates" class="btn-ghost">See Templates</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-n">14</div><div class="stat-l">QR Tools</div></div>
+        <div><div class="stat-n">30</div><div class="stat-l">Design Templates</div></div>
+        <div><div class="stat-n">5M+</div><div class="stat-l">QR Codes Made</div></div>
+        <div><div class="stat-n">Free</div><div class="stat-l">No Signup</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- =====================================================
+     TOOLS
+===================================================== -->
+<section id="tools">
+<div class="container">
+  <div class="text-center reveal">
+    <div class="tag">QR Tool Suite</div>
+    <h2 class="section-title">20+ Specialized QR Tools</h2>
+    <p class="section-sub">Every tool is purpose-built with the right fields, defaults, and output format for its use case.</p>
+  </div>
+ 
+  <!-- TABS -->
+  <div class="tabs-row reveal">
+    <button class="ttab active" onclick="sw('url')"><span class="ti">🔗</span>URL/Text</button>
+    <button class="ttab" onclick="sw('menu')"><span class="ti">🍽️</span>Menu</button>
+    <button class="ttab" onclick="sw('bcard')"><span class="ti">💼</span>Biz Card</button>
+    <button class="ttab" onclick="sw('ticket')"><span class="ti">🎫</span>Ticket</button>
+    <button class="ttab" onclick="sw('wifi')"><span class="ti">📶</span>WiFi</button>
+    <button class="ttab" onclick="sw('vcard')"><span class="ti">👤</span>vCard</button>
+    <button class="ttab" onclick="sw('payment')"><span class="ti">💳</span>Payment</button>
+    <button class="ttab" onclick="sw('social')"><span class="ti">📱</span>Social</button>
+    <button class="ttab" onclick="sw('email')"><span class="ti">📧</span>Email</button>
+    <button class="ttab" onclick="sw('sms')"><span class="ti">💬</span>SMS</button>
+    <button class="ttab" onclick="sw('location')"><span class="ti">📍</span>Location</button>
+    <button class="ttab" onclick="sw('app')"><span class="ti">📲</span>App Store</button>
+    <button class="ttab" onclick="sw('pdf')"><span class="ti">📄</span>PDF/File</button>
+    <button class="ttab" onclick="sw('bulk')"><span class="ti">⚡</span>Bulk Gen</button>
+    <button class="ttab" onclick="sw('youtube')"><span class="ti">🎬</span>YouTube</button>
+    <button class="ttab" onclick="sw('coupon')"><span class="ti">🎟️</span>Coupon</button>
+    <button class="ttab" onclick="sw('crypto')"><span class="ti">₿</span>Crypto</button>
+    <button class="ttab" onclick="sw('review')"><span class="ti">⭐</span>Review</button>
+    <button class="ttab" onclick="sw('zoom')"><span class="ti">📹</span>Meeting</button>
+    <button class="ttab" onclick="sw('product')"><span class="ti">📦</span>Product</button>
+    <button class="ttab" onclick="sw('color')"><span class="ti">🎨</span>Color Palette</button>
+    <button class="ttab" onclick="sw('shorten')"><span class="ti">✂️</span>Text Shortener</button>
+    <button class="ttab" onclick="sw('json')"><span class="ti">🔧</span>JSON Formatter</button>
+  </div>
+ 
+  <!-- ===== TOOL: URL/TEXT ===== -->
+  <div class="tpanel active glass reveal" id="tp-url">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">🔗</div>URL / Text QR</h3>
+        <div class="tbadge">🔗 Universal QR</div>
+        <label>URL, Text or Any Content</label>
+        <input type="text" id="u-txt" placeholder="https://yoursite.com or any text…"/>
+        <label>QR Size</label>
+        <select id="u-size">
+          <option value="128">Small 128px</option><option value="200">Medium 200px</option>
+          <option value="256" selected>Standard 256px</option><option value="400">Large 400px</option><option value="512">XL 512px</option>
+        </select>
+        <label>Error Correction</label>
+        <select id="u-err"><option value="L">L – Low 7%</option><option value="M" selected>M – Medium 15%</option><option value="Q">Q – High 25%</option><option value="H">H – Max 30%</option></select>
+        <div class="crow">
+          <div><label>QR Color</label><div class="cf"><input type="color" id="u-fg" value="#000000" oninput="sh('u-fg','u-fgh')"/><span id="u-fgh">#000000</span></div></div>
+          <div><label>Background</label><div class="cf"><input type="color" id="u-bg" value="#ffffff" oninput="sh('u-bg','u-bgh')"/><span id="u-bgh">#ffffff</span></div></div>
+        </div>
+        <div class="tacts"><button class="btnG" onclick="gURL()">⚡ Generate</button><button class="btnC" onclick="clr('url')">✕ Clear</button></div>
+      </div>
+      <div class="tp"><h3><div class="ic">👁</div>Preview</h3>
+        <div class="qrprev"><div class="qrph" id="url-ph"><div class="phi">📱</div>QR appears here</div><div class="qrbox" id="url-qr"></div>
+          <div class="dlrow" id="url-dl"><button class="btnDL" onclick="dl('url')">⬇ Download PNG</button><span class="qrmeta" id="url-meta">256×256px</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ===== TOOL: RESTAURANT MENU ===== -->
+  <div class="tpanel glass reveal" id="tp-menu">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">🍽️</div>Restaurant Menu QR</h3>
+        <div class="tbadge">🍽️ Menu Card QR</div>
+        <label>Restaurant Name</label><input type="text" id="m-name" placeholder="The Golden Fork"/>
+        <label>Cuisine / Tagline</label><input type="text" id="m-tag" placeholder="Authentic Italian Cuisine"/>
+        <label>Menu URL</label><input type="url" id="m-url" placeholder="https://menu.yourrestaurant.com"/>
+        <label>Contact / Address</label><input type="text" id="m-contact" placeholder="Tel: +1 234 567 8900 | Main St, NYC"/>
+        <label>Opening Hours</label><input type="text" id="m-hours" placeholder="Mon–Sun 11am – 11pm"/>
+        <label>Today's Special (optional)</label><input type="text" id="m-special" placeholder="Truffle Pasta – $18 | House Wine – $9"/>
+        <label>Table Number (for table QRs)</label><input type="text" id="m-table" placeholder="Table 7 (leave blank for general menu)"/>
+        <div class="crow">
+          <div><label>QR Color</label><div class="cf"><input type="color" id="m-fg" value="#7B1A1A" oninput="sh('m-fg','m-fgh')"/><span id="m-fgh">#7B1A1A</span></div></div>
+          <div><label>Background</label><div class="cf"><input type="color" id="m-bg" value="#FFF8F0" oninput="sh('m-bg','m-bgh')"/><span id="m-bgh">#FFF8F0</span></div></div>
+        </div>
+        <div class="tacts"><button class="btnG" onclick="gMenu()">⚡ Generate</button><button class="btnC" onclick="clr('menu')">✕</button></div>
+      </div>
+      <div class="tp"><h3><div class="ic">👁</div>Preview</h3>
+        <div class="qrprev"><div class="qrph" id="menu-ph"><div class="phi">🍽️</div>Menu QR here</div><div class="qrbox" id="menu-qr"></div>
+          <div class="dlrow" id="menu-dl"><button class="btnDL" onclick="dl('menu')">⬇ Download PNG</button><span class="qrmeta" id="menu-meta">Print-ready</span></div>
+        </div>
+        <div class="tdiv"></div>
+        <p style="font-size:12px;color:var(--muted);padding:0 4px;line-height:1.7">💡 <b style="color:var(--text)">Pro tip:</b> Use a dynamic QR (Pro plan) so you can update your menu URL without reprinting.</p>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ===== TOOL: BUSINESS CARD ===== -->
+  <div class="tpanel glass reveal" id="tp-bcard">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">💼</div>Business Card QR</h3>
+        <div class="tbadge">💼 vCard 3.0</div>
+        <div class="two-col"><div><label>First Name</label><input type="text" id="bc-fn" placeholder="John"/></div><div><label>Last Name</label><input type="text" id="bc-ln" placeholder="Smith"/></div></div>
+        <label>Job Title</label><input type="text" id="bc-title" placeholder="Senior Designer"/>
+        <label>Company</label><input type="text" id="bc-co" placeholder="Acme Corp"/>
+        <div class="two-col"><div><label>Work Phone</label><input type="tel" id="bc-ph" placeholder="+1 234 567 8900"/></div><div><label>Cell Phone</label><input type="tel" id="bc-ph2" placeholder="+1 234 567 8901"/></div></div>
+        <label>Email</label><input type="email" id="bc-em" placeholder="john@acmecorp.com"/>
+        <label>Website</label><input type="url" id="bc-web" placeholder="https://acmecorp.com"/>
+        <label>LinkedIn URL</label><input type="url" id="bc-li" placeholder="https://linkedin.com/in/johnsmith"/>
+        <label>Address</label><input type="text" id="bc-addr" placeholder="123 Main St, New York, NY 10001"/>
+        <label>Department</label><input type="text" id="bc-dept" placeholder="Product Design"/>
+        <div class="crow">
+          <div><label>QR Color</label><div class="cf"><input type="color" id="bc-fg" value="#0d1b3e" oninput="sh('bc-fg','bc-fgh')"/><span id="bc-fgh">#0d1b3e</span></div></div>
+          <div><label>Background</label><div class="cf"><input type="color" id="bc-bg" value="#ffffff" oninput="sh('bc-bg','bc-bgh')"/><span id="bc-bgh">#ffffff</span></div></div>
+        </div>
+        <div class="tacts"><button class="btnG" onclick="gBCard()">⚡ Generate</button><button class="btnC" onclick="clr('bcard')">✕</button></div>
+      </div>
+      <div class="tp"><h3><div class="ic">👁</div>Preview</h3>
+        <div class="qrprev"><div class="qrph" id="bcard-ph"><div class="phi">💼</div>Card QR here</div><div class="qrbox" id="bcard-qr"></div>
+          <div class="dlrow" id="bcard-dl"><button class="btnDL" onclick="dl('bcard')">⬇ Download PNG</button><span class="qrmeta">vCard 3.0</span></div>
+        </div>
+        <div class="tdiv"></div>
+        <p style="font-size:12px;color:var(--muted);padding:0 4px;line-height:1.7">💡 Scanning opens a <b style="color:var(--text)">Save Contact</b> prompt on iOS & Android — all details pre-filled.</p>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ===== TOOL: EVENT TICKET ===== -->
+  <div class="tpanel glass reveal" id="tp-ticket">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">🎫</div>Event Ticket QR</h3>
+        <div class="tbadge">🎫 Unique Ticket ID</div>
+        <label>Event Name</label><input type="text" id="tk-name" placeholder="Tech Summit 2025"/>
+        <div class="two-col"><div><label>Date</label><input type="text" id="tk-date" placeholder="Dec 15, 2025"/></div><div><label>Time</label><input type="text" id="tk-time" placeholder="9:00 AM – 6:00 PM"/></div></div>
+        <label>Venue</label><input type="text" id="tk-venue" placeholder="Convention Center, San Francisco"/>
+        <div class="two-col"><div><label>Ticket ID</label><input type="text" id="tk-id" placeholder="Auto"/></div><div><label>Seat / Zone</label><input type="text" id="tk-seat" placeholder="Hall A, Row 5"/></div></div>
+        <label>Attendee Name</label><input type="text" id="tk-att" placeholder="Jane Doe"/>
+        <div class="two-col"><div><label>Ticket Type</label><select id="tk-type"><option>General</option><option>VIP</option><option>Early Bird</option><option>Speaker</option><option>Press</option><option>Volunteer</option></select></div><div><label>Price</label><input type="text" id="tk-price" placeholder="$99.00"/></div></div>
+        <label>Organizer / Website</label><input type="text" id="tk-org" placeholder="events@summit.com | summit2025.com"/>
+        <label>Color Theme</label>
+        <div class="theme-pills" id="tk-themes">
+          <div class="tp-pill active" style="background:#1a1a2e" data-fg="#1a1a2e" data-bg="#ffffff" onclick="setTheme('tk',this)"></div>
+          <div class="tp-pill" style="background:#6C47FF" data-fg="#6C47FF" data-bg="#f8f5ff" onclick="setTheme('tk',this)"></div>
+          <div class="tp-pill" style="background:#b71c1c" data-fg="#b71c1c" data-bg="#fff5f5" onclick="setTheme('tk',this)"></div>
+          <div class="tp-pill" style="background:#1b5e20" data-fg="#1b5e20" data-bg="#f0fff4" onclick="setTheme('tk',this)"></div>
+          <div class="tp-pill" style="background:#B8860B" data-fg="#B8860B" data-bg="#fffdf0" onclick="setTheme('tk',this)"></div>
+          <div class="tp-pill" style="background:#000" data-fg="#000000" data-bg="#FFD700" onclick="setTheme('tk',this)"></div>
+        </div>
+        <div class="tacts"><button class="btnG" onclick="gTicket()">⚡ Generate</button><button class="btnC" onclick="clr('ticket')">✕</button><button class="btnX" onclick="autoID()">🎲 Auto ID</button></div>
+      </div>
+      <div class="tp"><h3><div class="ic">👁</div>Preview</h3>
+        <div class="qrprev"><div class="qrph" id="ticket-ph"><div class="phi">🎫</div>Ticket QR here</div><div class="qrbox" id="ticket-qr"></div>
+          <div class="dlrow" id="ticket-dl"><button class="btnDL" onclick="dl('ticket')">⬇ Download PNG</button><span class="qrmeta" id="ticket-meta">Print-ready</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ===== TOOL: WIFI ===== -->
+  <div class="tpanel glass reveal" id="tp-wifi">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">📶</div>WiFi QR Code</h3>
+        <div class="tbadge">📶 Auto-Connect</div>
+        <label>Network Name (SSID)</label><input type="text" id="wf-ssid" placeholder="MyNetwork_5G"/>
+        <label>Password</label><input type="text" id="wf-pass" placeholder="yourpassword123"/>
+        <label>Security Type</label>
+        <select id="wf-sec"><option value="WPA">WPA/WPA2/WPA3 (Recommended)</option><option value="WEP">WEP (Legacy)</option><option value="nopass">None (Open)</option></select>
+        <div class="tog-row"><div class="tog" id="wf-hidden" onclick="this.classList.toggle('on')"></div><span class="tog-l">Hidden network (not broadcasting SSID)</span></div>
+        <label>Display Label (optional)</label><input type="text" id="wf-label" placeholder="Free Guest WiFi ☕"/>
+        <label>Location / Floor (optional)</label><input type="text" id="wf-loc" placeholder="Lobby · Floor 1"/>
+        <div class="crow">
+          <div><label>QR Color</label><div class="cf"><input type="color" id="wf-fg" value="#003366" oninput="sh('wf-fg','wf-fgh')"/><span id="wf-fgh">#003366</span></div></div>
+          <div><label>Background</label><div class="cf"><input type="color" id="wf-bg" value="#e8f4ff" oninput="sh('wf-bg','wf-bgh')"/><span id="wf-bgh">#e8f4ff</span></div></div>
+        </div>
+        <div class="tacts"><button class="btnG" onclick="gWifi()">⚡ Generate</button><button class="btnC" onclick="clr('wifi')">✕</button></div>
+      </div>
+      <div class="tp"><h3><div class="ic">👁</div>Preview</h3>
+        <div class="qrprev"><div class="qrph" id="wifi-ph"><div class="phi">📶</div>WiFi QR here</div><div class="qrbox" id="wifi-qr"></div>
+          <div class="dlrow" id="wifi-dl"><button class="btnDL" onclick="dl('wifi')">⬇ Download PNG</button><span class="qrmeta">Scan to connect</span></div>
+        </div>
+        <div class="tdiv"></div>
+        <p style="font-size:12px;color:var(--muted);padding:0 4px;line-height:1.7">⚠️ <b style="color:var(--text)">Security note:</b> Your WiFi password never leaves your browser. Processing is 100% local.</p>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ===== TOOL: VCARD ===== -->
+  <div class="tpanel glass reveal" id="tp-vcard">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">👤</div>Personal vCard QR</h3>
+        <div class="tbadge">👤 vCard 4.0</div>
+        <div class="two-col"><div><label>Full Name</label><input type="text" id="vc-name" placeholder="Alex Johnson"/></div><div><label>Nickname</label><input type="text" id="vc-nick" placeholder="AJ"/></div></div>
+        <label>Bio / About (shown in contacts)</label><textarea id="vc-bio" placeholder="UX Designer. Helping brands tell visual stories." style="min-height:65px"></textarea>
+        <div class="two-col"><div><label>Phone</label><input type="tel" id="vc-ph" placeholder="+1 234 567 8900"/></div><div><label>Email</label><input type="email" id="vc-em" placeholder="alex@email.com"/></div></div>
+        <label>Website / Portfolio</label><input type="url" id="vc-web" placeholder="https://alexjohnson.design"/>
+        <label>Location</label><input type="text" id="vc-loc" placeholder="New York, USA"/>
+        <label>Birthday</label><input type="text" id="vc-bday" placeholder="YYYY-MM-DD"/>
+        <label>Social Links</label>
+        <div class="social-row"><div class="sico">𝕏</div><input type="text" id="vc-tw" placeholder="@alexjohnson" style="margin-bottom:0"/></div>
+        <div class="social-row" style="margin-bottom:14px"><div class="sico">in</div><input type="text" id="vc-li" placeholder="linkedin.com/in/alex" style="margin-bottom:0"/></div>
+        <div class="crow">
+          <div><label>QR Color</label><div class="cf"><input type="color" id="vc-fg" value="#2d1b69" oninput="sh('vc-fg','vc-fgh')"/><span id="vc-fgh">#2d1b69</span></div></div>
+          <div><label>Background</label><div class="cf"><input type="color" id="vc-bg" value="#f5f0ff" oninput="sh('vc-bg','vc-bgh')"/><span id="vc-bgh">#f5f0ff</span></div></div>
+        </div>
+        <div class="tacts"><button class="btnG" onclick="gVCard()">⚡ Generate</button><button class="btnC" onclick="clr('vcard')">✕</button></div>
+      </div>
+      <div class="tp"><h3><div class="ic">👁</div>Preview</h3>
+        <div class="qrprev"><div class="qrph" id="vcard-ph"><div class="phi">👤</div>vCard QR here</div><div class="qrbox" id="vcard-qr"></div>
+          <div class="dlrow" id="vcard-dl"><button class="btnDL" onclick="dl('vcard')">⬇ Download PNG</button><span class="qrmeta">vCard 4.0</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ===== TOOL: PAYMENT ===== -->
+  <div class="tpanel glass reveal" id="tp-payment">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">💳</div>Payment QR</h3>
+        <div class="tbadge">💳 Multi-Format</div>
+        <label>Payment Type</label>
+        <select id="pay-type" onchange="updatePayFields()">
+          <option value="url">Payment URL / Link</option><option value="upi">UPI (India)</option>
+          <option value="paypal">PayPal</option><option value="crypto">Crypto Wallet</option><option value="bank">Bank Transfer</option>
+        </select>
+        <div id="pay-url-f"><label>Payment URL</label><input type="url" id="pay-url" placeholder="https://paypal.me/yourname"/></div>
+        <div id="pay-upi-f" style="display:none">
+          <label>UPI ID</label><input type="text" id="pay-upi" placeholder="yourname@paytm"/>
+          <label>Payee Name</label><input type="text" id="pay-uname" placeholder="Business Name"/>
+          <div class="two-col"><div><label>Amount (₹)</label><input type="number" id="pay-amt" placeholder="500"/></div><div><label>Note</label><input type="text" id="pay-note" placeholder="For services"/></div></div>
+        </div>
+        <div id="pay-pp-f" style="display:none">
+          <label>PayPal Username/Email</label><input type="text" id="pay-pp" placeholder="yourname or you@email.com"/>
+          <div class="two-col"><div><label>Amount</label><input type="number" id="pay-ppamt" placeholder="25.00"/></div><div><label>Currency</label><select id="pay-ppcur"><option>USD</option><option>EUR</option><option>GBP</option><option>CAD</option></select></div></div>
+        </div>
+        <div id="pay-crypto-f" style="display:none">
+          <label>Cryptocurrency</label>
+          <select id="pay-coin"><option value="bitcoin">Bitcoin (BTC)</option><option value="ethereum">Ethereum (ETH)</option><option value="litecoin">Litecoin (LTC)</option><option value="dogecoin">Dogecoin (DOGE)</option></select>
+          <label>Wallet Address</label><input type="text" id="pay-wallet" placeholder="bc1q... or 0x..."/>
+          <label>Amount (optional)</label><input type="number" id="pay-camt" placeholder="0.001" step="0.000001"/>
+        </div>
+        <div id="pay-bank-f" style="display:none">
+          <label>Account Holder</label><input type="text" id="pay-bname" placeholder="John Smith"/>
+          <div class="two-col"><div><label>Account #</label><input type="text" id="pay-bacc" placeholder="XXXX XXXX"/></div><div><label>IFSC/Routing</label><input type="text" id="pay-brt" placeholder="SBIN0001"/></div></div>
+          <label>Bank Name</label><input type="text" id="pay-bbank" placeholder="Chase Bank"/>
+        </div>
+        <div class="crow" style="margin-top:8px">
+          <div><label>QR Color</label><div class="cf"><input type="color" id="pay-fg" value="#003d1f" oninput="sh('pay-fg','pay-fgh')"/><span id="pay-fgh">#003d1f</span></div></div>
+          <div><label>Background</label><div class="cf"><input type="color" id="pay-bg" value="#f0fff8" oninput="sh('pay-bg','pay-bgh')"/><span id="pay-bgh">#f0fff8</span></div></div>
+        </div>
+        <div class="tacts"><button class="btnG" onclick="gPayment()">⚡ Generate</button><button class="btnC" onclick="clr('payment')">✕</button></div>
+      </div>
+      <div class="tp"><h3><div class="ic">👁</div>Preview</h3>
+        <div class="qrprev"><div class="qrph" id="payment-ph"><div class="phi">💳</div>Payment QR here</div><div class="qrbox" id="payment-qr"></div>
+          <div class="dlrow" id="payment-dl"><button class="btnDL" onclick="dl('payment')">⬇ Download PNG</button><span class="qrmeta" id="payment-meta">Ready</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ===== TOOL: SOCIAL ===== -->
+  <div class="tpanel glass reveal" id="tp-social">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">📱</div>Social Links QR</h3>
+        <div class="tbadge">📱 All Links in One</div>
+        <label>Bio Link URL (Linktree / Beacons / etc.)</label><input type="url" id="sl-bio" placeholder="https://linktr.ee/yourname"/>
+        <label>Your Name / Brand</label><input type="text" id="sl-name" placeholder="Alex Johnson"/>
+        <div class="social-row"><div class="sico">𝕏</div><input type="text" id="sl-tw" placeholder="https://x.com/yourname" style="margin-bottom:5px"/></div>
+        <div class="social-row"><div class="sico">📸</div><input type="text" id="sl-ig" placeholder="https://instagram.com/yourname" style="margin-bottom:5px"/></div>
+        <div class="social-row"><div class="sico">in</div><input type="text" id="sl-li" placeholder="https://linkedin.com/in/you" style="margin-bottom:5px"/></div>
+        <div class="social-row"><div class="sico">▶</div><input type="text" id="sl-yt" placeholder="https://youtube.com/@you" style="margin-bottom:5px"/></div>
+        <div class="social-row" style="margin-bottom:14px"><div class="sico">🎵</div><input type="text" id="sl-tt" placeholder="https://tiktok.com/@you" style="margin-bottom:0"/></div>
+        <select id="sl-size"><option value="256" selected>256px</option><option value="400">400px</option><option value="512">512px</option></select>
+        <div class="crow">
+          <div><label>QR Color</label><div class="cf"><input type="color" id="sl-fg" value="#3d0066" oninput="sh('sl-fg','sl-fgh')"/><span id="sl-fgh">#3d0066</span></div></div>
+          <div><label>Background</label><div class="cf"><input type="color" id="sl-bg" value="#fff0ff" oninput="sh('sl-bg','sl-bgh')"/><span id="sl-bgh">#fff0ff</span></div></div>
+        </div>
+        <div class="tacts"><button class="btnG" onclick="gSocial()">⚡ Generate</button><button class="btnC" onclick="clr('social')">✕</button></div>
+      </div>
+      <div class="tp"><h3><div class="ic">👁</div>Preview</h3>
+        <div class="qrprev"><div class="qrph" id="social-ph"><div class="phi">📱</div>Social QR here</div><div class="qrbox" id="social-qr"></div>
+          <div class="dlrow" id="social-dl"><button class="btnDL" onclick="dl('social')">⬇ Download PNG</button><span class="qrmeta" id="social-meta">All profiles</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ===== TOOL: EMAIL ===== -->
+  <div class="tpanel glass reveal" id="tp-email">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">📧</div>Email QR Code</h3>
+        <div class="tbadge">📧 mailto: Protocol</div>
+        <label>To Email Address</label><input type="email" id="em-to" placeholder="contact@company.com"/>
+        <label>CC (optional)</label><input type="email" id="em-cc" placeholder="manager@company.com"/>
+        <label>BCC (optional)</label><input type="email" id="em-bcc" placeholder="archive@company.com"/>
+        <label>Subject Line</label><input type="text" id="em-sub" placeholder="Inquiry from QR Scan"/>
+        <label>Pre-filled Message Body</label><textarea id="em-body" placeholder="Hi, I scanned your QR code and would like to..."></textarea>
+        <div class="crow">
+          <div><label>QR Color</label><div class="cf"><input type="color" id="em-fg" value="#1a237e" oninput="sh('em-fg','em-fgh')"/><span id="em-fgh">#1a237e</span></div></div>
+          <div><label>Background</label><div class="cf"><input type="color" id="em-bg" value="#e8eaf6" oninput="sh('em-bg','em-bgh')"/><span id="em-bgh">#e8eaf6</span></div></div>
+        </div>
+        <div class="tacts"><button class="btnG" onclick="gEmail()">⚡ Generate</button><button class="btnC" onclick="clr('email')">✕</button></div>
+      </div>
+      <div class="tp"><h3><div class="ic">👁</div>Preview</h3>
+        <div class="qrprev"><div class="qrph" id="email-ph"><div class="phi">📧</div>Email QR here</div><div class="qrbox" id="email-qr"></div>
+          <div class="dlrow" id="email-dl"><button class="btnDL" onclick="dl('email')">⬇ Download PNG</button><span class="qrmeta">Opens mail app</span></div>
+        </div>
+        <div class="tdiv"></div>
+        <p style="font-size:12px;color:var(--muted);padding:0 4px;line-height:1.7">💡 Scanning opens the user's email app with To, Subject, and Body pre-filled — great for <b style="color:var(--text)">feedback forms</b> and <b style="color:var(--text)">support tickets</b>.</p>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ===== TOOL: SMS ===== -->
+  <div class="tpanel glass reveal" id="tp-sms">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">💬</div>SMS QR Code</h3>
+        <div class="tbadge">💬 sms: Protocol</div>
+        <label>Phone Number (with country code)</label><input type="tel" id="sms-ph" placeholder="+1 234 567 8900"/>
+        <label>Pre-filled Message (optional)</label><textarea id="sms-msg" placeholder="Hi! I scanned your QR code..."></textarea>
+        <label>Use Case</label>
+        <select id="sms-use">
+          <option>Customer Support</option><option>Appointment Booking</option><option>Order Status</option>
+          <option>Feedback / Review</option><option>Sales Inquiry</option><option>Emergency Contact</option>
+        </select>
+        <div class="crow">
+          <div><label>QR Color</label><div class="cf"><input type="color" id="sms-fg" value="#1b5e20" oninput="sh('sms-fg','sms-fgh')"/><span id="sms-fgh">#1b5e20</span></div></div>
+          <div><label>Background</label><div class="cf"><input type="color" id="sms-bg" value="#e8f5e9" oninput="sh('sms-bg','sms-bgh')"/><span id="sms-bgh">#e8f5e9</span></div></div>
+        </div>
+        <div class="tacts"><button class="btnG" onclick="gSMS()">⚡ Generate</button><button class="btnC" onclick="clr('sms')">✕</button></div>
+      </div>
+      <div class="tp"><h3><div class="ic">👁</div>Preview</h3>
+        <div class="qrprev"><div class="qrph" id="sms-ph-el"><div class="phi">💬</div>SMS QR here</div><div class="qrbox" id="sms-qr"></div>
+          <div class="dlrow" id="sms-dl"><button class="btnDL" onclick="dl('sms')">⬇ Download PNG</button><span class="qrmeta">Opens messages app</span></div>
+        </div>
+        <div class="tdiv"></div>
+        <p style="font-size:12px;color:var(--muted);padding:0 4px;line-height:1.7">💡 Great for <b style="color:var(--text)">restaurants</b> (text your order), <b style="color:var(--text)">salons</b> (book by SMS), or <b style="color:var(--text)">support lines</b>.</p>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ===== TOOL: LOCATION ===== -->
+  <div class="tpanel glass reveal" id="tp-location">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">📍</div>Location / Map QR</h3>
+        <div class="tbadge">📍 Google Maps Link</div>
+        <label>Location Type</label>
+        <select id="loc-type" onchange="updateLocFields()">
+          <option value="coords">GPS Coordinates</option>
+          <option value="address">Street Address</option>
+          <option value="place">Google Place / Maps URL</option>
+          <option value="what3words">What3Words Address</option>
+        </select>
+        <div id="loc-coords-f">
+          <div class="two-col"><div><label>Latitude</label><input type="number" id="loc-lat" placeholder="40.7128" step="0.000001"/></div><div><label>Longitude</label><input type="number" id="loc-lng" placeholder="-74.0060" step="0.000001"/></div></div>
+          <label>Zoom Level (1–21)</label><input type="number" id="loc-zoom" placeholder="15" min="1" max="21"/>
+        </div>
+        <div id="loc-address-f" style="display:none">
+          <label>Full Address</label><input type="text" id="loc-addr" placeholder="Empire State Building, 350 5th Ave, New York, NY 10118"/>
+        </div>
+        <div id="loc-place-f" style="display:none">
+          <label>Google Maps URL</label><input type="url" id="loc-url" placeholder="https://maps.google.com/..."/>
+        </div>
+        <div id="loc-w3w-f" style="display:none">
+          <label>What3Words Address</label><input type="text" id="loc-w3w" placeholder="///filled.count.soap"/>
+        </div>
+        <label>Place Label (optional)</label><input type="text" id="loc-label" placeholder="Our Office · Level 3"/>
+        <div class="crow">
+          <div><label>QR Color</label><div class="cf"><input type="color" id="loc-fg" value="#bf360c" oninput="sh('loc-fg','loc-fgh')"/><span id="loc-fgh">#bf360c</span></div></div>
+          <div><label>Background</label><div class="cf"><input type="color" id="loc-bg" value="#fff3e0" oninput="sh('loc-bg','loc-bgh')"/><span id="loc-bgh">#fff3e0</span></div></div>
+        </div>
+        <div class="tacts"><button class="btnG" onclick="gLocation()">⚡ Generate</button><button class="btnC" onclick="clr('location')">✕</button><button class="btnX" onclick="getMyLocation()">📡 Use My Location</button></div>
+      </div>
+      <div class="tp"><h3><div class="ic">👁</div>Preview</h3>
+        <div class="qrprev"><div class="qrph" id="location-ph"><div class="phi">📍</div>Location QR here</div><div class="qrbox" id="location-qr"></div>
+          <div class="dlrow" id="location-dl"><button class="btnDL" onclick="dl('location')">⬇ Download PNG</button><span class="qrmeta">Opens Maps app</span></div>
+        </div>
+        <div class="tdiv"></div>
+        <p style="font-size:12px;color:var(--muted);padding:0 4px;line-height:1.7">💡 Put this on <b style="color:var(--text)">invitations, business cards</b>, or <b style="color:var(--text)">event flyers</b> so guests navigate directly to your venue.</p>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ===== TOOL: APP STORE ===== -->
+  <div class="tpanel glass reveal" id="tp-app">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">📲</div>App Store QR</h3>
+        <div class="tbadge">📲 Smart App Link</div>
+        <label>Link Type</label>
+        <select id="app-type" onchange="updateAppFields()">
+          <option value="smart">Smart Link (auto-detects device)</option>
+          <option value="ios">iOS App Store Only</option>
+          <option value="android">Google Play Store Only</option>
+          <option value="both">Show Both Links</option>
+        </select>
+        <div id="app-ios-f">
+          <label>iOS App Store URL</label><input type="url" id="app-ios" placeholder="https://apps.apple.com/app/id..."/>
+        </div>
+        <div id="app-android-f">
+          <label>Google Play URL</label><input type="url" id="app-android" placeholder="https://play.google.com/store/apps/details?id=..."/>
+        </div>
+        <div id="app-smart-f">
+          <label>App Name</label><input type="text" id="app-name" placeholder="My Awesome App"/>
+          <label>Universal / Smart Link URL</label><input type="url" id="app-smart" placeholder="https://yourapp.com/download"/>
+        </div>
+        <label>Promotional Text (optional)</label><input type="text" id="app-promo" placeholder="Download free — 4.9★ · 2M+ users"/>
+        <div class="crow">
+          <div><label>QR Color</label><div class="cf"><input type="color" id="app-fg" value="#0d47a1" oninput="sh('app-fg','app-fgh')"/><span id="app-fgh">#0d47a1</span></div></div>
+          <div><label>Background</label><div class="cf"><input type="color" id="app-bg" value="#e3f2fd" oninput="sh('app-bg','app-bgh')"/><span id="app-bgh">#e3f2fd</span></div></div>
+        </div>
+        <div class="tacts"><button class="btnG" onclick="gApp()">⚡ Generate</button><button class="btnC" onclick="clr('app')">✕</button></div>
+      </div>
+      <div class="tp"><h3><div class="ic">👁</div>Preview</h3>
+        <div class="qrprev"><div class="qrph" id="app-ph"><div class="phi">📲</div>App QR here</div><div class="qrbox" id="app-qr"></div>
+          <div class="dlrow" id="app-dl"><button class="btnDL" onclick="dl('app')">⬇ Download PNG</button><span class="qrmeta">App install QR</span></div>
+        </div>
+        <div class="tdiv"></div>
+        <p style="font-size:12px;color:var(--muted);padding:0 4px;line-height:1.7">💡 Put this on <b style="color:var(--text)">posters, packaging, and ads</b> to drive app installs. A smart link detects iOS vs Android automatically.</p>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ===== TOOL: PDF/FILE ===== -->
+  <div class="tpanel glass reveal" id="tp-pdf">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">📄</div>PDF / File QR</h3>
+        <div class="tbadge">📄 Document Access</div>
+        <label>File / Document URL (cloud hosted)</label><input type="url" id="pdf-url" placeholder="https://drive.google.com/file/... or Dropbox link"/>
+        <label>Document Title</label><input type="text" id="pdf-title" placeholder="Product Catalogue 2025"/>
+        <label>File Type</label>
+        <select id="pdf-type">
+          <option>PDF Document</option><option>Word Document</option><option>Excel Spreadsheet</option>
+          <option>PowerPoint</option><option>Image Gallery</option><option>Video File</option>
+          <option>Audio File</option><option>ZIP Archive</option><option>Other</option>
+        </select>
+        <label>Description / Instructions</label><input type="text" id="pdf-desc" placeholder="Scan to download our latest product catalogue"/>
+        <label>Password Protected?</label>
+        <div class="tog-row"><div class="tog" id="pdf-protected" onclick="this.classList.toggle('on');document.getElementById('pdf-pw-wrap').style.display=this.classList.contains('on')?'block':'none'"></div><span class="tog-l">File requires password</span></div>
+        <div id="pdf-pw-wrap" style="display:none"><label>Access Password</label><input type="text" id="pdf-pw" placeholder="Enter file password"/></div>
+        <div class="crow">
+          <div><label>QR Color</label><div class="cf"><input type="color" id="pdf-fg" value="#880e4f" oninput="sh('pdf-fg','pdf-fgh')"/><span id="pdf-fgh">#880e4f</span></div></div>
+          <div><label>Background</label><div class="cf"><input type="color" id="pdf-bg" value="#fce4ec" oninput="sh('pdf-bg','pdf-bgh')"/><span id="pdf-bgh">#fce4ec</span></div></div>
+        </div>
+        <div class="tacts"><button class="btnG" onclick="gPDF()">⚡ Generate</button><button class="btnC" onclick="clr('pdf')">✕</button></div>
+      </div>
+      <div class="tp"><h3><div class="ic">👁</div>Preview</h3>
+        <div class="qrprev"><div class="qrph" id="pdf-ph"><div class="phi">📄</div>File QR here</div><div class="qrbox" id="pdf-qr"></div>
+          <div class="dlrow" id="pdf-dl"><button class="btnDL" onclick="dl('pdf')">⬇ Download PNG</button><span class="qrmeta">Document access</span></div>
+        </div>
+        <div class="tdiv"></div>
+        <p style="font-size:12px;color:var(--muted);padding:0 4px;line-height:1.7">💡 Host files on Google Drive, Dropbox, or OneDrive, then paste the shareable link here.</p>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ===== TOOL: BULK GENERATOR ===== -->
+  <div class="tpanel glass reveal" id="tp-bulk">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">⚡</div>Bulk QR Generator</h3>
+        <div class="tbadge">⚡ Multiple QRs at Once</div>
+        <label>Enter one URL/text per line (max 10 on free plan)</label>
+        <textarea id="bulk-list" style="min-height:160px" placeholder="https://product1.com&#10;https://product2.com&#10;https://product3.com&#10;Table 1&#10;Table 2"></textarea>
+        <div class="two-col">
+          <div><label>QR Size</label>
+            <select id="bulk-size"><option value="128">128px</option><option value="200" selected>200px</option><option value="256">256px</option></select>
+          </div>
+          <div><label>File Prefix</label><input type="text" id="bulk-prefix" placeholder="qr-code-"/></div>
+        </div>
+        <div class="crow">
+          <div><label>QR Color</label><div class="cf"><input type="color" id="bulk-fg" value="#000000" oninput="sh('bulk-fg','bulk-fgh')"/><span id="bulk-fgh">#000000</span></div></div>
+          <div><label>Background</label><div class="cf"><input type="color" id="bulk-bg" value="#ffffff" oninput="sh('bulk-bg','bulk-bgh')"/><span id="bulk-bgh">#ffffff</span></div></div>
+        </div>
+        <div class="tacts"><button class="btnG" onclick="gBulk()">⚡ Generate All</button><button class="btnC" onclick="clearBulk()">✕ Clear</button><button class="btnX" onclick="dlAllBulk()">⬇ Download All</button></div>
+      </div>
+      <div class="tp"><h3><div class="ic">👁</div>Bulk Preview</h3>
+        <div id="bulk-results" style="display:flex;flex-wrap:wrap;gap:14px;padding:10px;min-height:260px;align-items:flex-start">
+          <div style="color:var(--muted);font-size:13px;text-align:center;width:100%;padding:40px 0">Enter URLs above and click Generate All</div>
+        </div>
+        <div id="bulk-count" style="font-size:12px;color:var(--muted);text-align:center;padding:8px"></div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ===== TOOL: YOUTUBE ===== -->
+  <div class="tpanel glass reveal" id="tp-youtube">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">🎬</div>YouTube QR Code</h3>
+        <div class="tbadge">🎬 Channel / Video / Playlist</div>
+        <label>YouTube URL</label>
+        <input type="url" id="yt-url" placeholder="https://youtube.com/@yourchannel or video link"/>
+        <label>Content Type</label>
+        <select id="yt-type"><option>Channel Page</option><option>Specific Video</option><option>Playlist</option><option>Live Stream</option><option>YouTube Short</option></select>
+        <label>Channel / Video Title</label>
+        <input type="text" id="yt-title" placeholder="My Awesome Channel"/>
+        <label>Call-to-Action</label>
+        <input type="text" id="yt-cta" placeholder="Subscribe for weekly tips! 🔔"/>
+        <label>Subscriber Count (optional)</label>
+        <input type="text" id="yt-subs" placeholder="50K+ Subscribers"/>
+        <div class="crow">
+          <div><label>QR Color</label><div class="cf"><input type="color" id="yt-fg" value="#cc0000" oninput="sh('yt-fg','yt-fgh')"/><span id="yt-fgh">#cc0000</span></div></div>
+          <div><label>Background</label><div class="cf"><input type="color" id="yt-bg" value="#fff5f5" oninput="sh('yt-bg','yt-bgh')"/><span id="yt-bgh">#fff5f5</span></div></div>
+        </div>
+        <div class="tacts"><button class="btnG" onclick="gYouTube()">⚡ Generate</button><button class="btnC" onclick="clr('youtube')">✕</button></div>
+      </div>
+      <div class="tp"><h3><div class="ic">👁</div>Preview</h3>
+        <div class="qrprev"><div class="qrph" id="youtube-ph"><div class="phi">🎬</div>YouTube QR here</div><div class="qrbox" id="youtube-qr"></div>
+          <div class="dlrow" id="youtube-dl"><button class="btnDL" onclick="dl('youtube')">⬇ Download PNG</button><span class="qrmeta">Share on merch, cards & ads</span></div>
+        </div>
+        <div class="tdiv"></div>
+        <p style="font-size:12px;color:var(--muted);padding:0 4px;line-height:1.7">💡 Print on <b style="color:var(--text)">business cards, packaging, posters</b> to drive subscribers. Works for videos, playlists, and live streams.</p>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ===== TOOL: COUPON ===== -->
+  <div class="tpanel glass reveal" id="tp-coupon">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">🎟️</div>Coupon / Discount QR</h3>
+        <div class="tbadge">🎟️ Promo Code QR</div>
+        <label>Brand / Business Name</label>
+        <input type="text" id="cp-brand" placeholder="My Store"/>
+        <label>Coupon Code</label>
+        <input type="text" id="cp-code" placeholder="SAVE20"/>
+        <label>Discount / Offer</label>
+        <input type="text" id="cp-offer" placeholder="20% OFF your next order"/>
+        <label>Valid Until</label>
+        <input type="text" id="cp-expiry" placeholder="Dec 31, 2025"/>
+        <label>Redemption URL (optional)</label>
+        <input type="url" id="cp-url" placeholder="https://yourstore.com/checkout"/>
+        <label>Terms &amp; Conditions</label>
+        <input type="text" id="cp-terms" placeholder="Min order ₹500. One use per customer."/>
+        <label>Category</label>
+        <select id="cp-cat"><option>Retail / E-commerce</option><option>Restaurant / Food</option><option>Beauty &amp; Salon</option><option>Travel &amp; Hotel</option><option>Online Services</option><option>Events / Entertainment</option></select>
+        <div class="crow">
+          <div><label>QR Color</label><div class="cf"><input type="color" id="cp-fg" value="#1a0033" oninput="sh('cp-fg','cp-fgh')"/><span id="cp-fgh">#1a0033</span></div></div>
+          <div><label>Background</label><div class="cf"><input type="color" id="cp-bg" value="#f5f0ff" oninput="sh('cp-bg','cp-bgh')"/><span id="cp-bgh">#f5f0ff</span></div></div>
+        </div>
+        <div class="tacts"><button class="btnG" onclick="gCoupon()">⚡ Generate</button><button class="btnC" onclick="clr('coupon')">✕</button></div>
+      </div>
+      <div class="tp"><h3><div class="ic">👁</div>Preview</h3>
+        <div class="qrprev"><div class="qrph" id="coupon-ph"><div class="phi">🎟️</div>Coupon QR here</div><div class="qrbox" id="coupon-qr"></div>
+          <div class="dlrow" id="coupon-dl"><button class="btnDL" onclick="dl('coupon')">⬇ Download PNG</button><span class="qrmeta">Print on flyers &amp; receipts</span></div>
+        </div>
+        <div class="tdiv"></div>
+        <p style="font-size:12px;color:var(--muted);padding:0 4px;line-height:1.7">💡 <b style="color:var(--text)">Boost sales</b> by printing coupon QRs on receipts, packaging, flyers, and social posts.</p>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ===== TOOL: CRYPTO WALLET ===== -->
+  <div class="tpanel glass reveal" id="tp-crypto">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">₿</div>Crypto Wallet QR</h3>
+        <div class="tbadge">₿ Web3 Receive Payment</div>
+        <label>Cryptocurrency</label>
+        <select id="cw-coin"><option value="bitcoin">Bitcoin (BTC)</option><option value="ethereum">Ethereum (ETH)</option><option value="litecoin">Litecoin (LTC)</option><option value="dogecoin">Dogecoin (DOGE)</option><option value="usdt">Tether (USDT)</option><option value="bnb">BNB (Binance)</option><option value="solana">Solana (SOL)</option></select>
+        <label>Wallet Address</label>
+        <input type="text" id="cw-addr" placeholder="bc1q… or 0x… or your wallet address"/>
+        <label>Amount (optional)</label>
+        <input type="number" id="cw-amt" placeholder="0.001" step="0.000001"/>
+        <label>Label / Merchant Name</label>
+        <input type="text" id="cw-label" placeholder="My Business"/>
+        <label>Message / Note</label>
+        <input type="text" id="cw-msg" placeholder="Payment for services"/>
+        <div class="crow">
+          <div><label>QR Color</label><div class="cf"><input type="color" id="cw-fg" value="#f7931a" oninput="sh('cw-fg','cw-fgh')"/><span id="cw-fgh">#f7931a</span></div></div>
+          <div><label>Background</label><div class="cf"><input type="color" id="cw-bg" value="#0d0800" oninput="sh('cw-bg','cw-bgh')"/><span id="cw-bgh">#0d0800</span></div></div>
+        </div>
+        <div class="tacts"><button class="btnG" onclick="gCrypto()">⚡ Generate</button><button class="btnC" onclick="clr('crypto')">✕</button></div>
+      </div>
+      <div class="tp"><h3><div class="ic">👁</div>Preview</h3>
+        <div class="qrprev"><div class="qrph" id="crypto-ph"><div class="phi">₿</div>Crypto QR here</div><div class="qrbox" id="crypto-qr"></div>
+          <div class="dlrow" id="crypto-dl"><button class="btnDL" onclick="dl('crypto')">⬇ Download PNG</button><span class="qrmeta" id="crypto-meta">Wallet receive QR</span></div>
+        </div>
+        <div class="tdiv"></div>
+        <p style="font-size:12px;color:var(--muted);padding:0 4px;line-height:1.7">🔒 <b style="color:var(--text)">Wallet address never leaves your browser.</b> 100% local processing — zero server involvement.</p>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ===== TOOL: REVIEW ===== -->
+  <div class="tpanel glass reveal" id="tp-review">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">⭐</div>Review / Rating QR</h3>
+        <div class="tbadge">⭐ Get More Reviews</div>
+        <label>Review Platform</label>
+        <select id="rv-platform"><option value="google">Google Reviews</option><option value="tripadvisor">TripAdvisor</option><option value="yelp">Yelp</option><option value="trustpilot">Trustpilot</option><option value="amazon">Amazon</option><option value="custom">Custom URL</option></select>
+        <label>Review / Business Page URL</label>
+        <input type="url" id="rv-url" placeholder="Paste your Google Review link here"/>
+        <label>Business Name</label>
+        <input type="text" id="rv-biz" placeholder="My Restaurant"/>
+        <label>Call-to-Action Message</label>
+        <input type="text" id="rv-cta" placeholder="Love our food? Leave us a review! ⭐"/>
+        <label>Thank-you Note (optional)</label>
+        <input type="text" id="rv-thanks" placeholder="Your feedback helps us grow!"/>
+        <div class="crow">
+          <div><label>QR Color</label><div class="cf"><input type="color" id="rv-fg" value="#ea4335" oninput="sh('rv-fg','rv-fgh')"/><span id="rv-fgh">#ea4335</span></div></div>
+          <div><label>Background</label><div class="cf"><input type="color" id="rv-bg" value="#fff8f8" oninput="sh('rv-bg','rv-bgh')"/><span id="rv-bgh">#fff8f8</span></div></div>
+        </div>
+        <div class="tacts"><button class="btnG" onclick="gReview()">⚡ Generate</button><button class="btnC" onclick="clr('review')">✕</button></div>
+      </div>
+      <div class="tp"><h3><div class="ic">👁</div>Preview</h3>
+        <div class="qrprev"><div class="qrph" id="review-ph"><div class="phi">⭐</div>Review QR here</div><div class="qrbox" id="review-qr"></div>
+          <div class="dlrow" id="review-dl"><button class="btnDL" onclick="dl('review')">⬇ Download PNG</button><span class="qrmeta">Instant review link</span></div>
+        </div>
+        <div class="tdiv"></div>
+        <p style="font-size:12px;color:var(--muted);padding:0 4px;line-height:1.7">💡 Place on <b style="color:var(--text)">tables, receipts, packaging.</b> Customers scan → leave review in one tap. Massively boosts your online rating!</p>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ===== TOOL: ZOOM/MEETING ===== -->
+  <div class="tpanel glass reveal" id="tp-zoom">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">📹</div>Video Meeting QR</h3>
+        <div class="tbadge">📹 Virtual Meeting Link</div>
+        <label>Platform</label>
+        <select id="zm-platform"><option>Zoom</option><option>Google Meet</option><option>Microsoft Teams</option><option>Webex</option><option>Jitsi Meet</option><option>Discord</option><option>Other</option></select>
+        <label>Meeting / Join URL</label>
+        <input type="url" id="zm-url" placeholder="https://zoom.us/j/123456789"/>
+        <label>Meeting Title</label>
+        <input type="text" id="zm-title" placeholder="Weekly Team Standup"/>
+        <div class="two-col">
+          <div><label>Date</label><input type="text" id="zm-date" placeholder="Every Monday"/></div>
+          <div><label>Time</label><input type="text" id="zm-time" placeholder="10:00 AM IST"/></div>
+        </div>
+        <label>Meeting ID</label>
+        <input type="text" id="zm-id" placeholder="123 456 7890"/>
+        <label>Passcode</label>
+        <input type="text" id="zm-pass" placeholder="abc123"/>
+        <label>Host Name</label>
+        <input type="text" id="zm-host" placeholder="Shoury Verma"/>
+        <div class="crow">
+          <div><label>QR Color</label><div class="cf"><input type="color" id="zm-fg" value="#2d8cff" oninput="sh('zm-fg','zm-fgh')"/><span id="zm-fgh">#2d8cff</span></div></div>
+          <div><label>Background</label><div class="cf"><input type="color" id="zm-bg" value="#f0f7ff" oninput="sh('zm-bg','zm-bgh')"/><span id="zm-bgh">#f0f7ff</span></div></div>
+        </div>
+        <div class="tacts"><button class="btnG" onclick="gZoom()">⚡ Generate</button><button class="btnC" onclick="clr('zoom')">✕</button></div>
+      </div>
+      <div class="tp"><h3><div class="ic">👁</div>Preview</h3>
+        <div class="qrprev"><div class="qrph" id="zoom-ph"><div class="phi">📹</div>Meeting QR here</div><div class="qrbox" id="zoom-qr"></div>
+          <div class="dlrow" id="zoom-dl"><button class="btnDL" onclick="dl('zoom')">⬇ Download PNG</button><span class="qrmeta">Join meeting instantly</span></div>
+        </div>
+        <div class="tdiv"></div>
+        <p style="font-size:12px;color:var(--muted);padding:0 4px;line-height:1.7">💡 Print on <b style="color:var(--text)">conference room boards, invite cards &amp; email signatures.</b> Scan → join in one tap, no typing needed.</p>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ===== TOOL: PRODUCT ===== -->
+  <div class="tpanel glass reveal" id="tp-product">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">📦</div>Product QR Code</h3>
+        <div class="tbadge">📦 Packaging &amp; Retail</div>
+        <label>Product Name</label>
+        <input type="text" id="pr-name" placeholder="Wireless Earbuds Pro X1"/>
+        <label>Brand Name</label>
+        <input type="text" id="pr-brand" placeholder="TechBrand"/>
+        <label>Product URL / Landing Page</label>
+        <input type="url" id="pr-url" placeholder="https://yourstore.com/product/x1"/>
+        <label>SKU / Barcode Number</label>
+        <input type="text" id="pr-sku" placeholder="SKU-2025-X1-BLK"/>
+        <label>Category</label>
+        <select id="pr-cat"><option>Electronics</option><option>Fashion &amp; Apparel</option><option>Food &amp; Beverage</option><option>Beauty &amp; Personal Care</option><option>Home &amp; Garden</option><option>Sports &amp; Fitness</option><option>Books &amp; Media</option><option>Other</option></select>
+        <label>MRP / Price</label>
+        <input type="text" id="pr-price" placeholder="₹2,999 / $35.99"/>
+        <label>Manufacture Date</label>
+        <input type="text" id="pr-mfg" placeholder="Jan 2025"/>
+        <label>Expiry / Best Before</label>
+        <input type="text" id="pr-exp" placeholder="Jan 2027"/>
+        <label>Customer Support</label>
+        <input type="text" id="pr-support" placeholder="support@brand.com | 1800-XXX-XXXX"/>
+        <div class="crow">
+          <div><label>QR Color</label><div class="cf"><input type="color" id="pr-fg" value="#0a1628" oninput="sh('pr-fg','pr-fgh')"/><span id="pr-fgh">#0a1628</span></div></div>
+          <div><label>Background</label><div class="cf"><input type="color" id="pr-bg" value="#ffffff" oninput="sh('pr-bg','pr-bgh')"/><span id="pr-bgh">#ffffff</span></div></div>
+        </div>
+        <div class="tacts"><button class="btnG" onclick="gProduct()">⚡ Generate</button><button class="btnC" onclick="clr('product')">✕</button></div>
+      </div>
+      <div class="tp"><h3><div class="ic">👁</div>Preview</h3>
+        <div class="qrprev"><div class="qrph" id="product-ph"><div class="phi">📦</div>Product QR here</div><div class="qrbox" id="product-qr"></div>
+          <div class="dlrow" id="product-dl"><button class="btnDL" onclick="dl('product')">⬇ Download PNG</button><span class="qrmeta">Print-ready for packaging</span></div>
+        </div>
+        <div class="tdiv"></div>
+        <p style="font-size:12px;color:var(--muted);padding:0 4px;line-height:1.7">💡 Link to product pages, warranty registration, manuals, or reviews. Use <b style="color:var(--text)">H-level error correction</b> for packaging.</p>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ===== TOOL: COLOR PALETTE ===== -->
+  <div class="tpanel glass reveal" id="tp-color">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">🎨</div>Color Palette Generator</h3>
+        <div class="tbadge">🎨 Brand + UI colors</div>
+        <label>Base Color</label><input type="color" id="cl-base" value="#3d89ff" oninput="sh('cl-base','cl-base-val')"/><span style="margin-left:10px;font-size:13px;color:var(--muted);" id="cl-base-val">#3D89FF</span>
+        <label>Palette Type</label>
+        <select id="cl-type"><option value="analogous">Analogous</option><option value="complementary">Complementary</option><option value="triadic">Triadic</option></select>
+        <div class="tacts"><button class="btnG" onclick="gColorPalette()">⚡ Generate</button><button class="btnC" onclick="clr('color')">✕ Clear</button></div>
+      </div>
+      <div class="tp">
+        <h3><div class="ic">👁</div>Preview</h3>
+        <div class="qrprev" id="cl-preview" style="min-height:220px;align-items:flex-start;"><p style="color:var(--muted);font-size:13px;text-align:center;">Generate a palette to preview</p></div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- ===== TOOL: TEXT SHORTENER ===== -->
+  <div class="tpanel glass reveal" id="tp-shorten">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">✂️</div>Text Shortener</h3>
+        <div class="tbadge">✂️ summary helper</div>
+        <label>Input Text</label><textarea id="ts-input" placeholder="Paste long text..." style="min-height:120px"></textarea>
+        <label>Maximum Characters</label><input type="number" id="ts-limit" value="120" min="20" max="1000"/>
+        <div class="tacts"><button class="btnG" onclick="gShorten()">⚡ Shorten</button><button class="btnC" onclick="clr('shorten')">✕ Clear</button></div>
+      </div>
+      <div class="tp">
+        <h3><div class="ic">👁</div>Result</h3>
+        <div class="qrprev" id="ts-output" style="min-height:220px;align-items:flex-start;line-height:1.45;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOOL: JSON FORMATTER ===== -->
+  <div class="tpanel glass reveal" id="tp-json">
+    <div class="tgrid">
+      <div class="tp">
+        <h3><div class="ic">🔧</div>JSON Formatter</h3>
+        <div class="tbadge">🔧 parse, validate, pretty print</div>
+        <label>Raw JSON Input</label><textarea id="jf-input" placeholder='{"name":"John"}' style="min-height:170px"></textarea>
+        <div class="tacts"><button class="btnG" onclick="gJSONFormat()">⚡ Format</button><button class="btnC" onclick="clr('json')">✕ Clear</button></div>
+      </div>
+      <div class="tp">
+        <h3><div class="ic">👁</div>Formatted Output</h3>
+        <div class="qrprev" id="jf-output" style="min-height:220px;align-items:flex-start;white-space:pre-wrap;font-family:monospace;font-size:13px;background:rgba(255,255,255,.05);padding:8px;border-radius:8px;"></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /container -->
+</section>
+ 
+<!-- TESTIMONIALS -->
+<section id="testimonials" style="background:rgba(9,12,24,.5)">
+<div class="container">
+  <div class="text-center reveal">
+    <div class="tag">User Reviews</div>
+    <h2 class="section-title">Loved by businesses &amp; creators</h2>
+    <p class="section-sub">Join thousands of satisfied users across India and worldwide who use QRcraft Pro daily.</p>
+  </div>
+  <div class="testi-grid reveal">
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">Menu QR changed my workflow. I update daily specials without reprinting the QR. Customers love it!</p><div class="testi-author">Rahul Sharma</div><div class="testi-role">Restaurant Owner, Delhi</div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">Business card pe vCard QR laga diya. Ab jo bhi scan karta hai, seedha contacts mein save ho jaata hai. Game changer!</p><div class="testi-author">Priya Mehta</div><div class="testi-role">Freelance Designer, Mumbai</div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">UPI payment QR mere dukaan pe laga diya. Ab cash ka jhanjhat nahi. Customers khush, main bhi khush!</p><div class="testi-author">Amit Yadav</div><div class="testi-role">Shop Owner, Agra</div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">Event ke liye 200 tickets ke unique QR codes ek hi baar mein generate kiye. Bulk generator ne poora kaam 2 minute mein kar diya!</p><div class="testi-author">Sneha Kapoor</div><div class="testi-role">Event Manager, Noida</div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">30 templates mein se Midnight Dark choose kiya. QR itna professional lagta hai ki client ne poocha — kitne mein banwaya? Free hai sunke hairan ho gaya!</p><div class="testi-author">Vikram Singh</div><div class="testi-role">Marketing Agency, Lucknow</div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">WiFi QR mere hotel ki reception pe hai. Guests ko password poochna band ho gaya. Ek scan mein connect! Bahut accha tool hai.</p><div class="testi-author">Meera Joshi</div><div class="testi-role">Hotel Owner, Jaipur</div></div>
+  </div>
+</div>
+</section>
+ 
+<!-- FAQ -->
+<section id="faq">
+<div class="container">
+  <div class="text-center reveal">
+    <div class="tag">FAQ</div>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-sub">Har sawaal ka jawab — QRcraft Pro ke baare mein</p>
+  </div>
+  <div style="max-width:760px;margin:0 auto" class="reveal">
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Is this tool completely free? <span class="faq-icon">+</span></div><div class="faq-a">Yes! QRcraft Pro is 100% free. No hidden charges, no watermark, and no signup required. Shoury Verma made it freely available for everyone.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Is my data safe? <span class="faq-icon">+</span></div><div class="faq-a">Absolutely! Your data — WiFi passwords, payment info, and contact details — never leaves the browser. Everything is processed locally on your device.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">QR code PNG ya SVG mein download ho sakta hai? <span class="faq-icon">+</span></div><div class="faq-a">Abhi PNG format available hai jo print ke liye perfect hai. SVG support jald aa raha hai. 512px size choose karein best print quality ke liye.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Bulk generator mein ek baar mein kitne QR bana sakte hain? <span class="faq-icon">+</span></div><div class="faq-a">Free mein 10 QR codes ek saath generate ho sakte hain. Har ek alag download bhi ho sakti hai ya "Download All" se ek saath.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Do I need to generate the QR after applying a template? <span class="faq-icon">+</span></div><div class="faq-a">Yes, the template only applies colors. Select → Apply → Generate. The new QR will use the template colors.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Can I use this on mobile? <span class="faq-icon">+</span></div><div class="faq-a">Yes! QRcraft Pro is fully mobile responsive. Works great on both Android and iOS with no app installation needed.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Koi bug mila ya feature chahiye toh kaise batayein? <span class="faq-icon">+</span></div><div class="faq-a">Seedha Shoury Verma ko email karein: shouryverma63@gmail.com. Har suggestion personally padha jaata hai aur jaldi implement kiya jaata hai!</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Does the QR code work permanently? <span class="faq-icon">+</span></div><div class="faq-a">URL-based QR codes work as long as the URL is live. Static content QR codes (WiFi, vCard, SMS) generally work forever, with no expiry.</div></div>
+  </div>
+</div>
+</section>
+ 
+<!-- =====================================================
+     TEMPLATE GALLERY
+===================================================== -->
+<section id="templates">
+<div class="container">
+  <div class="text-center reveal">
+    <div class="tag">Design Templates</div>
+    <h2 class="section-title">30 Stunning QR Templates</h2>
+    <p class="section-sub">Select a template to apply its color palette to any tool. Filter by category to find your perfect match.</p>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:32px" class="reveal">
+    <button class="tpl-filter-btn active" onclick="filterTpl('All',this)">✦ All 30</button>
+    <button class="tpl-filter-btn" onclick="filterTpl('Dark',this)">🌑 Dark</button>
+    <button class="tpl-filter-btn" onclick="filterTpl('Light',this)">☀️ Light</button>
+    <button class="tpl-filter-btn" onclick="filterTpl('Nature',this)">🌿 Nature</button>
+    <button class="tpl-filter-btn" onclick="filterTpl('Luxury',this)">💎 Luxury</button>
+    <button class="tpl-filter-btn" onclick="filterTpl('Warm',this)">🔥 Warm</button>
+    <button class="tpl-filter-btn" onclick="filterTpl('Brand',this)">🏢 Brand</button>
+  </div>
+  <div class="tpl-grid reveal" id="tpl-grid"><!-- rendered by JS --></div>
+  <div style="text-align:center;margin-top:36px" class="reveal">
+    <div class="glass" style="display:inline-block;padding:20px 32px;border-radius:14px">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Selected: <span id="tpl-name" style="color:var(--accent);font-weight:600">None (Custom Colors)</span></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btnG" onclick="applyTemplate()">Apply to Current Tool</button>
+        <button class="btnC" onclick="clearTemplate()">Clear</button>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+ 
+<!-- FEATURES -->
+<section id="features">
+<div class="container">
+  <div class="text-center reveal">
+    <div class="tag">Why QRcraft Pro</div>
+    <h2 class="section-title">Built for every business scenario</h2>
+    <p class="section-sub">From street vendors to enterprise — QRcraft Pro has the right tool for every job.</p>
+  </div>
+  <div class="feat-g">
+    <div class="fc glass reveal"><div class="fci" style="background:rgba(0,255,178,.1)">🍽️</div><h4>Restaurant & Hospitality</h4><p>Menu QRs with specials, table numbers, WiFi codes, and payment QRs — everything a venue needs.</p></div>
+    <div class="fc glass reveal"><div class="fci" style="background:rgba(108,71,255,.1)">🎫</div><h4>Events & Ticketing</h4><p>Auto-generated ticket IDs, attendee info, seat assignments, and color-coded ticket types.</p></div>
+    <div class="fc glass reveal"><div class="fci" style="background:rgba(255,61,110,.1)">💼</div><h4>Business Networking</h4><p>vCard 3.0 & 4.0 compatible business cards that save contacts on any phone with one scan.</p></div>
+    <div class="fc glass reveal"><div class="fci" style="background:rgba(255,176,32,.1)">💳</div><h4>Payments & Commerce</h4><p>UPI, PayPal, Bitcoin, bank transfers — 5 payment formats for contactless checkout anywhere.</p></div>
+    <div class="fc glass reveal"><div class="fci" style="background:rgba(80,200,255,.1)">📱</div><h4>App Downloads</h4><p>Smart app links that detect iOS vs Android, driving installs from posters, packaging, and ads.</p></div>
+    <div class="fc glass reveal"><div class="fci" style="background:rgba(180,255,100,.1)">⚡</div><h4>Bulk Generation</h4><p>Generate up to 10 QR codes at once — perfect for table cards, product labels, and event badges.</p></div>
+    <div class="fc glass reveal"><div class="fci" style="background:rgba(255,130,80,.1)">🎨</div><h4>10 Design Templates</h4><p>Apply any of 10 curated visual templates to match your brand — from minimal to bold.</p></div>
+    <div class="fc glass reveal"><div class="fci" style="background:rgba(200,100,255,.1)">🔒</div><h4>100% Private & Local</h4><p>All processing runs in your browser. WiFi passwords and wallet addresses never leave your device.</p></div>
+  </div>
+</div>
+</section>
+ 
+<!-- HOW IT WORKS -->
+<section id="how">
+<div class="container">
+  <div class="text-center reveal">
+    <div class="tag">How It Works</div>
+    <h2 class="section-title">4 steps to a perfect QR</h2>
+    <p class="section-sub">No account, no credit card, no friction.</p>
+  </div>
+  <div class="steps-row reveal">
+    <div class="step"><div class="stepn">1</div><h4>Pick a Tool</h4><p>Choose from 14 purpose-built QR tools for every use case.</p></div>
+    <div class="step"><div class="stepn">2</div><h4>Fill Details</h4><p>Smart forms with the right fields for each tool type.</p></div>
+    <div class="step"><div class="stepn">3</div><h4>Apply a Template</h4><p>Choose from 10 design templates or customize colors freely.</p></div>
+    <div class="step"><div class="stepn">4</div><h4>Download & Deploy</h4><p>PNG in seconds. Print it, embed it, share it anywhere.</p></div>
+  </div>
+</div>
+</section>
+ 
+<!-- SCREENSHOTS -->
+<section id="screenshots">
+<div class="container">
+  <div class="text-center reveal">
+    <div class="tag">Use Cases</div>
+    <h2 class="section-title">For every industry</h2>
+    <p class="section-sub">See QRcraft Pro in action across the world's most popular use cases.</p>
+  </div>
+  <div class="ssscroll reveal">
+    <div class="ssc glass"><div class="ssscreen" style="background:linear-gradient(135deg,#1a0a00,#3d1c00)"><div class="ssdots"><span></span><span></span><span></span></div>🍽️</div><div class="ssbody"><h4>Restaurant Menus</h4><p>Table QRs linked to live digital menus with daily specials.</p></div></div>
+    <div class="ssc glass"><div class="ssscreen" style="background:linear-gradient(135deg,#0d1a2e,#0a2040)"><div class="ssdots"><span></span><span></span><span></span></div>💼</div><div class="ssbody"><h4>Business Cards</h4><p>Scan to save — full contact details in one tap.</p></div></div>
+    <div class="ssc glass"><div class="ssscreen" style="background:linear-gradient(135deg,#1a0a2e,#200a40)"><div class="ssdots"><span></span><span></span><span></span></div>🎫</div><div class="ssbody"><h4>Event Tickets</h4><p>Unique IDs for check-in, access control, fraud prevention.</p></div></div>
+    <div class="ssc glass"><div class="ssscreen" style="background:linear-gradient(135deg,#0a2e1a,#0a4025)"><div class="ssdots"><span></span><span></span><span></span></div>📶</div><div class="ssbody"><h4>Hotel WiFi</h4><p>No password cards. Guests tap once and connect.</p></div></div>
+    <div class="ssc glass"><div class="ssscreen" style="background:linear-gradient(135deg,#1a2e0a,#253d0a)"><div class="ssdots"><span></span><span></span><span></span></div>💳</div><div class="ssbody"><h4>Street Payments</h4><p>Accept UPI, PayPal, and crypto anywhere you go.</p></div></div>
+    <div class="ssc glass"><div class="ssscreen" style="background:linear-gradient(135deg,#2e0a1a,#400a25)"><div class="ssdots"><span></span><span></span><span></span></div>📲</div><div class="ssbody"><h4>App Downloads</h4><p>Printed QRs on packaging & ads drive installs.</p></div></div>
+    <div class="ssc glass"><div class="ssscreen" style="background:linear-gradient(135deg,#2e1a0a,#3d2200)"><div class="ssdots"><span></span><span></span><span></span></div>📄</div><div class="ssbody"><h4>Catalogues & Docs</h4><p>Link printed brochures to live PDFs in the cloud.</p></div></div>
+  </div>
+</div>
+</section>
+ 
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+  <div class="ag">
+    <div class="avis reveal"><div class="fqr" id="aboutqr"></div></div>
+    <div class="atxt reveal">
+      <div class="tag">About QRcraft Pro</div>
+      <h2>Purpose-built for real business problems</h2>
+      <p>QRcraft Pro grew out of a simple frustration: existing QR generators were either too generic (just paste a URL) or too expensive (SaaS with complex dashboards). We wanted something in between.</p>
+      <p>20+ tools, each designed specifically for its job. The restaurant tool asks for specials. The ticket tool auto-generates IDs. The WiFi tool produces the exact protocol string that iOS and Android expect.</p>
+      <p>And because everything runs in your browser, your WiFi passwords, wallet addresses, and contact details are <strong style="color:var(--text)">never transmitted to our servers</strong>. Period.</p>
+      <div style="margin-top:24px"><a href="#tools" class="btn-primary">Try All 14 Tools →</a></div>
+    </div>
+  </div>
+</div>
+</section>
+ 
+<!-- CONTACT -->
+<section id="contact">
+<div class="container">
+  <div class="text-center reveal">
+    <div class="tag">Contact</div>
+    <h2 class="section-title">Get in touch</h2>
+    <p class="section-sub">Questions, features, or partnership inquiries — Shoury responds personally within 24 hours.</p>
+  </div>
+  <div class="cg reveal">
+    <div class="ci">
+      <h3>Say Hello 👋</h3>
+      <p>Built and maintained by <strong style="color:var(--accent)">Shoury Verma</strong> from Awagarh, UP. Always happy to hear from users!</p>
+      <div class="cdet"><div class="cdico">📧</div><a href="mailto:shouryverma63@gmail.com" style="color:var(--muted);text-decoration:none">shouryverma63@gmail.com</a></div>
+      <div class="cdet"><div class="cdico">📍</div>Awagarh, Uttar Pradesh, India</div>
+      <div class="cdet"><div class="cdico">🕐</div>Mon–Sat, 10am–8pm IST</div>
+      <div class="cdet"><div class="cdico">⚡</div>Usually replies within 6 hours</div>
+      <div class="cdet"><div class="cdico">💡</div>Feature requests always welcome!</div>
+      <div class="cdet"><div class="cdico">🤝</div>Open to collaborations &amp; freelance</div>
+    </div>
+    <div class="cfwrap glass">
+      <h3>Send a Message</h3>
+      <div id="cform">
+        <div class="frow"><div><label>Name</label><input type="text" id="c-name" placeholder="Your name"/></div><div><label>Email</label><input type="email" id="c-email" placeholder="you@email.com"/></div></div>
+        <label>Subject</label>
+        <select id="c-sub" style="margin-bottom:14px">
+          <option>General Question</option>
+          <option>Feature Request</option>
+          <option>Bug Report</option>
+          <option>Collaboration / Freelance</option>
+          <option>Business Inquiry</option>
+          <option>Feedback &amp; Suggestions</option>
+        </select>
+        <label>Message</label><textarea id="c-msg" placeholder="Tell me more… I read every message personally!"></textarea>
+        <button class="btnG" style="width:100%;margin-top:4px" onclick="submitContact()">Send to Shoury →</button>
+      </div>
+      <div class="fsuccess" id="fsuccess"><div class="bi">✅</div><h4>Message Sent!</h4><p>Shoury will reply personally within 24 hours. Thank you!</p></div>
+    </div>
+  </div>
+</div>
+</section>
+ 
+<!-- PRIVACY -->
+<section id="privacy">
+<div class="container">
+  <div class="text-center reveal">
+    <div class="tag">Legal</div>
+    <h2 class="section-title">Privacy Policy</h2>
+    <p class="section-sub">Last updated: January 2025. Privacy is a fundamental right.</p>
+  </div>
+  <div class="privwrap glass reveal">
+    <div class="psec"><h3>1. What We Collect</h3><p>All QR generation runs entirely client-side. URLs, WiFi passwords, payment info, and contact details entered into any tool are <strong style="color:var(--text)">never transmitted to any server</strong>. This tool is built and maintained by Shoury Verma and collects no personal data whatsoever.</p></div>
+    <div class="psec"><h3>2. Sensitive Data (WiFi, Payment, vCard)</h3><p>WiFi passwords and crypto wallet addresses are processed entirely in JavaScript in your browser. This data is never sent over any network. All QR rendering is fully local — what you type stays with you.</p></div>
+    <div class="psec"><h3>3. Cookies</h3><p>Minimal session cookies for preference storage only (e.g. last tool used). No advertising, tracking, or third-party cookies.</p></div>
+    <div class="psec"><h3>4. Third-Party Services</h3><ul><li><strong>QRCode.js</strong> (MIT License) — generates QR codes locally in your browser.</li><li><strong>Google Fonts</strong> — loaded over HTTPS per Google's privacy policy.</li></ul></div>
+    <div class="psec"><h3>5. Contact & Your Rights</h3><p>For any privacy requests, contact Shoury Verma at <a href="mailto:shouryverma63@gmail.com" style="color:var(--accent)">shouryverma63@gmail.com</a>. Since no personal data is stored server-side, there is nothing to delete or export. Contact form submissions are stored locally only.</p></div>
+  </div>
+</div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+<div class="container">
+  <div class="fg">
+    <div class="fb">
+      <a href="#" class="logo"><div class="logo-box"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="8" height="8" rx="1.5"/><rect x="14" y="2" width="8" height="8" rx="1.5"/><rect x="2" y="14" width="8" height="8" rx="1.5"/><rect x="14" y="14" width="4" height="4" rx=".5"/><rect x="20" y="14" width="2" height="2" rx=".5"/><rect x="20" y="18" width="2" height="4" rx=".5"/><rect x="14" y="20" width="4" height="2" rx=".5"/></svg></div>QRcraft Pro</a>
+      <p style="margin-top:12px;font-size:13px;color:var(--muted);line-height:1.7">20+ QR tools + 30 designer templates. Built with ❤️ by <strong style="color:var(--accent)">Shoury Verma</strong> from Awagarh, UP. Free forever.</p>
+      <div style="margin-top:14px;display:flex;gap:10px">
+        <a href="mailto:shouryverma63@gmail.com" style="font-size:11.5px;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--border);padding:6px 12px;border-radius:8px;transition:.2s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">📧 Email Me</a>
+      </div>
+    </div>
+    <div class="fcol"><h5>All Tools</h5><ul>
+      <li><a href="#tools" onclick="sw('url')">URL / Text</a></li>
+      <li><a href="#tools" onclick="sw('menu')">Restaurant Menu</a></li>
+      <li><a href="#tools" onclick="sw('bcard')">Business Card</a></li>
+      <li><a href="#tools" onclick="sw('ticket')">Event Ticket</a></li>
+      <li><a href="#tools" onclick="sw('wifi')">WiFi QR</a></li>
+      <li><a href="#tools" onclick="sw('vcard')">vCard QR</a></li>
+      <li><a href="#tools" onclick="sw('payment')">Payment QR</a></li>
+      <li><a href="#tools" onclick="sw('social')">Social Links</a></li>
+      <li><a href="#tools" onclick="sw('email')">Email QR</a></li>
+      <li><a href="#tools" onclick="sw('sms')">SMS QR</a></li>
+      <li><a href="#tools" onclick="sw('location')">Location QR</a></li>
+      <li><a href="#tools" onclick="sw('app')">App Store QR</a></li>
+      <li><a href="#tools" onclick="sw('pdf')">PDF / File QR</a></li>
+      <li><a href="#tools" onclick="sw('bulk')">Bulk Generator</a></li>
+    </ul></div>
+    <div class="fcol"><h5>Project</h5><ul>
+      <li><a href="#about">About Shoury</a></li>
+      <li><a href="#templates">30 Templates</a></li>
+      <li><a href="#features">All Features</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="mailto:shouryverma63@gmail.com">Suggest Feature</a></li>
+      <li><a href="mailto:shouryverma63@gmail.com">Report Bug</a></li>
+    </ul></div>
+    <div class="fcol"><h5>Legal</h5><ul>
+      <li><a href="#privacy">Privacy Policy</a></li>
+      <li><a href="#">Terms of Use</a></li>
+      <li><a href="#">Open Source</a></li>
+    </ul>
+    <h5 style="margin-top:20px">Creator</h5>
+    <div style="font-size:13px;color:var(--muted);line-height:1.8">
+      <div style="color:var(--text);font-weight:600;margin-bottom:4px">Shoury Verma</div>
+      <div>📍 Awagarh, UP, India</div>
+      <div><a href="mailto:shouryverma63@gmail.com" style="color:var(--accent);text-decoration:none">shouryverma63@gmail.com</a></div>
+    </div>
+    </div>
+  </div>
+  <div class="fbot">
+    <p>© 2025 QRcraft Pro · Built with ❤️ by <a href="mailto:shouryverma63@gmail.com" style="color:var(--accent);text-decoration:none">Shoury Verma</a> · Awagarh, India</p>
+    <div class="fsoc">
+      <a href="mailto:shouryverma63@gmail.com" title="Gmail">✉</a>
+      <a href="#" title="Twitter">𝕏</a>
+      <a href="#" title="GitHub">⌥</a>
+      <a href="#" title="LinkedIn">in</a>
+    </div>
+  </div>
+</div>
+</footer>
+ 
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ===== UTILITIES ===== */
+const $ = id => document.getElementById(id);
+function sh(inp, lbl) { $(lbl).textContent = $(inp).value.toUpperCase(); }
+const ecMap = { L: QRCode.CorrectLevel.L, M: QRCode.CorrectLevel.M, Q: QRCode.CorrectLevel.Q, H: QRCode.CorrectLevel.H };
+ 
+function buildQR(cid, text, size, fg, bg, err) {
+  const el = $(cid); el.innerHTML = '';
+  if (!text || text.trim() === '') return;
+  try {
+    new QRCode(el, { text: text.trim(), width: parseInt(size)||256, height: parseInt(size)||256, colorDark: fg, colorLight: bg, correctLevel: ecMap[err]||QRCode.CorrectLevel.M });
+  } catch(e) { el.innerHTML = '<div style="color:var(--accent3);font-size:12px;padding:10px">Error: content too long for this QR size. Try a larger size or shorter content.</div>'; }
+}
+ 
+function showDL(pfx, meta) {
+  $(pfx+'-ph').style.display = 'none';
+  const dl = $(pfx+'-dl'); if(dl) dl.classList.add('show');
+  const mt = $(pfx+'-meta'); if(mt && meta) mt.textContent = meta;
+}
+ 
+function hideDL(pfx) {
+  $(pfx+'-ph').style.display = '';
+  const dl = $(pfx+'-dl'); if(dl) dl.classList.remove('show');
+  const qr = $(pfx+'-qr'); if(qr) qr.innerHTML = '';
+}
+ 
+function dl(pfx) {
+  // handle sms special case
+  const qid = pfx === 'sms' ? 'sms-qr' : pfx+'-qr';
+  const canvas = document.querySelector('#'+qid+' canvas');
+  if (!canvas) { alert('Generate a QR code first.'); return; }
+  const a = document.createElement('a');
+  a.download = 'qrcraft-' + pfx + '.png';
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+}
+ 
+function clr(pfx) { hideDL(pfx); }
+ 
+function req(v, n) { if(!v||!v.trim()){alert('Please enter '+n);return false;}return true; }
+ 
+/* ===== TOOL SWITCHER ===== */
+const toolIDs = ['url','menu','bcard','ticket','wifi','vcard','payment','social','email','sms','location','app','pdf','bulk','youtube','coupon','crypto','review','zoom','product','color','shorten','json'];
+function sw(id) {
+  toolIDs.forEach(t => {
+    const p=$('tp-'+t); if(p) p.classList.remove('active');
+  });
+  const tabs = document.querySelectorAll('.ttab');
+  tabs.forEach(t => t.classList.remove('active'));
+  const panel=$('tp-'+id); if(panel) panel.classList.add('active');
+  const idx=toolIDs.indexOf(id);
+  if(idx>=0 && tabs[idx]) tabs[idx].classList.add('active');
+  $('tools').scrollIntoView({behavior:'smooth',block:'start'});
+}
+ 
+/* ===== 30 TEMPLATES ===== */
+let activeTpl = null;
+const templates = [
+  /* DARK */
+  {name:'Midnight Dark',   fg:'#ffffff',bg:'#0a0a0a',cat:'Dark',   accent:'#aaa',  grad:['#0a0a0a','#1a1a2e'],desc:'White on black — bold & modern'},
+  {name:'Neon Cyber',      fg:'#00ff88',bg:'#0a0014',cat:'Dark',   accent:'#00ff88',grad:['#0a0014','#110022'],desc:'Neon green on deep dark'},
+  {name:'Electric Blue',   fg:'#00cfff',bg:'#050a14',cat:'Dark',   accent:'#00cfff',grad:['#050a14','#091a30'],desc:'Electric cyan on dark navy'},
+  {name:'Plasma Purple',   fg:'#d580ff',bg:'#08000f',cat:'Dark',   accent:'#d580ff',grad:['#08000f','#150022'],desc:'Vivid purple on near-black'},
+  {name:'Lava Dark',       fg:'#ff6040',bg:'#0d0500',cat:'Dark',   accent:'#ff6040',grad:['#0d0500','#200800'],desc:'Hot lava orange on charcoal'},
+  {name:'Galaxy',          fg:'#a78bfa',bg:'#030008',cat:'Dark',   accent:'#a78bfa',grad:['#030008','#0d0020'],desc:'Cosmic violet on deep space'},
+  /* LIGHT */
+  {name:'Steel Minimal',   fg:'#1a1f2e',bg:'#f8faff',cat:'Light',  accent:'#64748b',grad:['#0f172a','#475569'],desc:'Cool slate on white — corporate'},
+  {name:'Pure Monochrome', fg:'#111111',bg:'#f5f5f5',cat:'Light',  accent:'#555',   grad:['#1a1a1a','#444444'],desc:'Timeless black on light grey'},
+  {name:'Arctic White',    fg:'#0a2540',bg:'#ffffff',cat:'Light',  accent:'#0a2540',grad:['#0a2540','#1a4080'],desc:'Deep blue on crisp white'},
+  {name:'Soft Parchment',  fg:'#3d2b1f',bg:'#fdf6ec',cat:'Light',  accent:'#8b5e3c',grad:['#5c3d2e','#8b6347'],desc:'Warm brown on parchment'},
+  {name:'Cloud Grey',      fg:'#2c3e50',bg:'#ecf0f1',cat:'Light',  accent:'#2c3e50',grad:['#2c3e50','#34495e'],desc:'Slate on misty grey'},
+  /* NATURE */
+  {name:'Forest Grove',    fg:'#1a3a1a',bg:'#e8f5e2',cat:'Nature', accent:'#2d8a2d',grad:['#1b5e20','#4caf50'],desc:'Rich green on mint'},
+  {name:'Deep Ocean',      fg:'#001f4d',bg:'#e0f4ff',cat:'Nature', accent:'#0077cc',grad:['#003366','#0099ff'],desc:'Deep navy on ice blue'},
+  {name:'Desert Sand',     fg:'#4a2c0a',bg:'#fef3cd',cat:'Nature', accent:'#c8860a',grad:['#7c4a0a','#bf7020'],desc:'Burnt sienna on warm sand'},
+  {name:'Sakura Blossom',  fg:'#8b1a4a',bg:'#fff0f5',cat:'Nature', accent:'#e84393',grad:['#8b1a4a','#d63384'],desc:'Deep rose on petal pink'},
+  {name:'Autumn Leaves',   fg:'#6b2800',bg:'#fff8f0',cat:'Nature', accent:'#e05c00',grad:['#6b2800','#b84400'],desc:'Deep rust on warm cream'},
+  {name:'Teal Lagoon',     fg:'#003333',bg:'#e0fafa',cat:'Nature', accent:'#009999',grad:['#004d4d','#008080'],desc:'Deep teal on aqua mist'},
+  /* LUXURY */
+  {name:'Crimson Luxury',  fg:'#3d0000',bg:'#fff0f0',cat:'Luxury', accent:'#cc0000',grad:['#b71c1c','#ef5350'],desc:'Deep red on blush — premium'},
+  {name:'Rose Gold',       fg:'#6b2942',bg:'#fff9f9',cat:'Luxury', accent:'#e8a0b4',grad:['#881337','#e11d48'],desc:'Rose gold on soft blush'},
+  {name:'Champagne Gold',  fg:'#4a3000',bg:'#fffdf0',cat:'Luxury', accent:'#d4a017',grad:['#7a5000','#c8900a'],desc:'Champagne gold — celebration'},
+  {name:'Obsidian Black',  fg:'#e8d5b0',bg:'#0a0804',cat:'Luxury', accent:'#e8d5b0',grad:['#0a0804','#1a1410'],desc:'Antique gold on obsidian'},
+  {name:'Violet Dreams',   fg:'#1e0066',bg:'#f5f0ff',cat:'Luxury', accent:'#7c3aed',grad:['#4c1d95','#7c3aed'],desc:'Deep purple on lavender'},
+  {name:'Midnight Indigo', fg:'#e8e0ff',bg:'#0d0025',cat:'Luxury', accent:'#a78bfa',grad:['#0d0025','#1a0040'],desc:'Soft lavender on midnight indigo'},
+  /* WARM */
+  {name:'Golden Hour',     fg:'#3d2600',bg:'#fffbeb',cat:'Warm',   accent:'#f59e0b',grad:['#78350f','#d97706'],desc:'Amber on warm cream'},
+  {name:'Coral Sunset',    fg:'#5c1a00',bg:'#fff5f0',cat:'Warm',   accent:'#f97316',grad:['#9a3412','#f97316'],desc:'Terracotta on peach'},
+  {name:'Mango Tango',     fg:'#7c1a00',bg:'#fff7ed',cat:'Warm',   accent:'#f97316',grad:['#9a3412','#ea580c'],desc:'Deep mango on light peach'},
+  {name:'Bubblegum',       fg:'#7c0038',bg:'#fff0f6',cat:'Warm',   accent:'#ec4899',grad:['#831843','#db2777'],desc:'Hot pink on soft blush'},
+  /* BRAND */
+  {name:'Medical Blue',    fg:'#003366',bg:'#e8f4ff',cat:'Brand',  accent:'#1d6fa5',grad:['#003366','#1565c0'],desc:'Clean blue for healthcare'},
+  {name:'Tech Slate',      fg:'#0d1117',bg:'#f0f2f5',cat:'Brand',  accent:'#58a6ff',grad:['#0d1117','#161b22'],desc:'GitHub-style dark slate'},
+  {name:'Eco Green',       fg:'#1a3a00',bg:'#f0fff0',cat:'Brand',  accent:'#22c55e',grad:['#14532d','#166534'],desc:'Sustainability — deep green'},
+];
+ 
+function renderTemplates(filterCat) {
+  const grid = $('tpl-grid');
+  if(!grid) return;
+  grid.innerHTML = '';
+  const list = (!filterCat || filterCat==='All') ? templates : templates.filter(t=>t.cat===filterCat);
+  const catColors = {Dark:'#a78bfa',Light:'#60a5fa',Nature:'#4ade80',Luxury:'#fbbf24',Warm:'#fb923c',Brand:'#38bdf8'};
+  list.forEach((t, idx) => {
+    const i = templates.indexOf(t);
+    const cc = catColors[t.cat]||'#fff';
+    const card = document.createElement('div');
+    card.className = 'tpl-card glass';
+    card.id = 'tpl-'+i;
+    card.onclick = () => selectTemplate(i);
+    card.innerHTML = `
+      <div class="tpl-preview" style="background:linear-gradient(135deg,${t.grad[0]},${t.grad[1]})">
+        <div class="tpl-canvas-wrap">
+          <div id="tpl-qr-${i}" style="border-radius:8px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.6)"></div>
+        </div>
+        <div class="tpl-badge" style="background:${cc};color:#000;font-size:9px;font-weight:700">${t.cat}</div>
+        <div class="tpl-check">✓</div>
+      </div>
+      <div class="tpl-info"><h4>${t.name}</h4><p>${t.desc}</p></div>`;
+    grid.appendChild(card);
+    setTimeout(() => {
+      try { buildQR('tpl-qr-'+i, 'https://qrcraft.io', 140, t.fg, t.bg, 'M'); } catch(e){}
+    }, idx * 45);
+  });
+}
+ 
+function filterTpl(cat, btn) {
+  document.querySelectorAll('.tpl-filter-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderTemplates(cat);
+}
+ 
+function selectTemplate(i) {
+  document.querySelectorAll('.tpl-card').forEach(c => c.classList.remove('selected'));
+  const card = $('tpl-'+i);
+  if(card) card.classList.add('selected');
+  activeTpl = templates[i];
+  const tn = $('tpl-name');
+  if(tn) tn.textContent = templates[i].name;
+}
+ 
+function applyTemplate() {
+  if (!activeTpl) { alert('Please select a template first!'); return; }
+  document.querySelectorAll('input[type=color]').forEach(inp => {
+    if (inp.id.endsWith('-fg')) { inp.value = activeTpl.fg; const lbl=$(inp.id.replace('-fg','-fgh')); if(lbl) lbl.textContent = activeTpl.fg.toUpperCase(); }
+    if (inp.id.endsWith('-bg')) { inp.value = activeTpl.bg; const lbl=$(inp.id.replace('-bg','-bgh')); if(lbl) lbl.textContent = activeTpl.bg.toUpperCase(); }
+  });
+  alert(`✅ Template "${activeTpl.name}" applied! Now click Generate.`);
+}
+ 
+function clearTemplate() {
+  activeTpl=null;
+  const tn=$('tpl-name'); if(tn) tn.textContent='None (Custom Colors)';
+  document.querySelectorAll('.tpl-card').forEach(c=>c.classList.remove('selected'));
+}
+ 
+/* ===== TOOL 1: URL ===== */
+function gURL() {
+  const t=$('u-txt').value.trim(); if(!req(t,'a URL or text')) return;
+  buildQR('url-qr',t,$('u-size').value,$('u-fg').value,$('u-bg').value,$('u-err').value);
+  showDL('url',$('u-size').value+'×'+$('u-size').value+' px');
+}
+$('u-txt').addEventListener('keydown',e=>{if(e.key==='Enter')gURL()});
+ 
+/* ===== TOOL 2: MENU ===== */
+function gMenu() {
+  const name=$('m-name').value.trim(); if(!req(name,'a restaurant name')) return;
+  const url=$('m-url').value.trim();
+  let qr = url || `MENU\n${name}\n`;
+  if(!url){
+    if($('m-tag').value.trim()) qr+=`${$('m-tag').value.trim()}\n`;
+    if($('m-contact').value.trim()) qr+=`${$('m-contact').value.trim()}\n`;
+    if($('m-hours').value.trim()) qr+=`Hours: ${$('m-hours').value.trim()}\n`;
+    if($('m-special').value.trim()) qr+=`Today: ${$('m-special').value.trim()}\n`;
+    if($('m-table').value.trim()) qr+=`Table: ${$('m-table').value.trim()}`;
+  }
+  buildQR('menu-qr',qr,256,$('m-fg').value,$('m-bg').value,'M');
+  showDL('menu','Print-ready menu QR');
+}
+ 
+/* ===== TOOL 3: BUSINESS CARD ===== */
+function gBCard() {
+  const fn=$('bc-fn').value.trim(),ln=$('bc-ln').value.trim();
+  if(!req(fn+ln,'a name')) return;
+  let vc='BEGIN:VCARD\nVERSION:3.0\n';
+  vc+=`N:${ln};${fn};;;\nFN:${fn} ${ln}\n`;
+  if($('bc-title').value.trim()) vc+=`TITLE:${$('bc-title').value.trim()}\n`;
+  if($('bc-co').value.trim()) vc+=`ORG:${$('bc-co').value.trim()}\n`;
+  if($('bc-dept').value.trim()) vc+=`DEPARTMENT:${$('bc-dept').value.trim()}\n`;
+  if($('bc-ph').value.trim()) vc+=`TEL;TYPE=WORK,VOICE:${$('bc-ph').value.trim()}\n`;
+  if($('bc-ph2').value.trim()) vc+=`TEL;TYPE=CELL:${$('bc-ph2').value.trim()}\n`;
+  if($('bc-em').value.trim()) vc+=`EMAIL:${$('bc-em').value.trim()}\n`;
+  if($('bc-web').value.trim()) vc+=`URL:${$('bc-web').value.trim()}\n`;
+  if($('bc-li').value.trim()) vc+=`URL;TYPE=LinkedIn:${$('bc-li').value.trim()}\n`;
+  if($('bc-addr').value.trim()) vc+=`ADR;TYPE=WORK:;;${$('bc-addr').value.trim()};;;;\n`;
+  vc+='END:VCARD';
+  buildQR('bcard-qr',vc,256,$('bc-fg').value,$('bc-bg').value,'M');
+  showDL('bcard','vCard 3.0 — opens Save Contact');
+}
+ 
+/* ===== TOOL 4: TICKET ===== */
+let tkFg='#1a1a2e',tkBg='#ffffff';
+function setTheme(prefix,el){ document.querySelectorAll('#'+prefix+'-themes .tp-pill').forEach(p=>p.classList.remove('active')); el.classList.add('active'); tkFg=el.dataset.fg; tkBg=el.dataset.bg; }
+function autoID(){ $('tk-id').value='TK-'+Math.random().toString(36).toUpperCase().slice(2,8)+'-'+Date.now().toString(36).toUpperCase().slice(-4); }
+function gTicket() {
+  const name=$('tk-name').value.trim(); if(!req(name,'an event name')) return;
+  const id=$('tk-id').value.trim()||('TK-'+Math.random().toString(36).toUpperCase().slice(2,10));
+  let qr=`EVENT:${name}\n`;
+  if($('tk-date').value.trim()) qr+=`DATE:${$('tk-date').value.trim()} ${$('tk-time').value.trim()}\n`;
+  if($('tk-venue').value.trim()) qr+=`VENUE:${$('tk-venue').value.trim()}\n`;
+  qr+=`ID:${id}\n`;
+  if($('tk-seat').value.trim()) qr+=`SEAT:${$('tk-seat').value.trim()}\n`;
+  if($('tk-att').value.trim()) qr+=`NAME:${$('tk-att').value.trim()}\n`;
+  qr+=`TYPE:${$('tk-type').value}\n`;
+  if($('tk-price').value.trim()) qr+=`PRICE:${$('tk-price').value.trim()}\n`;
+  if($('tk-org').value.trim()) qr+=`ORG:${$('tk-org').value.trim()}`;
+  buildQR('ticket-qr',qr,256,tkFg,tkBg,'H');
+  showDL('ticket',`ID: ${id}`);
+}
+ 
+/* ===== TOOL 5: WIFI ===== */
+function gWifi() {
+  const ssid=$('wf-ssid').value.trim(); if(!req(ssid,'a network name')) return;
+  const pass=$('wf-pass').value,sec=$('wf-sec').value;
+  const hidden=$('wf-hidden').classList.contains('on');
+  const esc=s=>s.replace(/[\\;,"]/g,c=>'\\'+c);
+  let qr=`WIFI:T:${sec};S:${esc(ssid)};`;
+  if(sec!=='nopass') qr+=`P:${esc(pass)};`;
+  qr+=`H:${hidden};;`;
+  buildQR('wifi-qr',qr,256,$('wf-fg').value,$('wf-bg').value,'M');
+  showDL('wifi','Scan to connect instantly');
+}
+ 
+/* ===== TOOL 6: VCARD ===== */
+function gVCard() {
+  const name=$('vc-name').value.trim(); if(!req(name,'a name')) return;
+  let vc='BEGIN:VCARD\nVERSION:4.0\n';
+  vc+=`FN:${name}\n`;
+  if($('vc-nick').value.trim()) vc+=`NICKNAME:${$('vc-nick').value.trim()}\n`;
+  if($('vc-bio').value.trim()) vc+=`NOTE:${$('vc-bio').value.trim()}\n`;
+  if($('vc-ph').value.trim()) vc+=`TEL;TYPE=CELL:${$('vc-ph').value.trim()}\n`;
+  if($('vc-em').value.trim()) vc+=`EMAIL:${$('vc-em').value.trim()}\n`;
+  if($('vc-web').value.trim()) vc+=`URL:${$('vc-web').value.trim()}\n`;
+  if($('vc-loc').value.trim()) vc+=`ADR:;;${$('vc-loc').value.trim()};;;;\n`;
+  if($('vc-bday').value.trim()) vc+=`BDAY:${$('vc-bday').value.trim()}\n`;
+  if($('vc-tw').value.trim()) vc+=`X-SOCIALPROFILE;type=twitter:${$('vc-tw').value.trim()}\n`;
+  if($('vc-li').value.trim()) { const li=$('vc-li').value.trim(); vc+=`URL;TYPE=LinkedIn:${li.startsWith('http')?li:'https://'+li}\n`; }
+  vc+='END:VCARD';
+  buildQR('vcard-qr',vc,256,$('vc-fg').value,$('vc-bg').value,'M');
+  showDL('vcard','vCard 4.0 profile');
+}
+ 
+/* ===== TOOL 7: PAYMENT ===== */
+function updatePayFields() {
+  const t=$('pay-type').value;
+  ['url','upi','pp','crypto','bank'].forEach(x=>{ $('pay-'+x+'-f').style.display='none'; });
+  const m={url:'url',upi:'upi',paypal:'pp',crypto:'crypto',bank:'bank'};
+  $('pay-'+(m[t]||'url')+'-f').style.display='';
+}
+function gPayment() {
+  const t=$('pay-type').value,fg=$('pay-fg').value,bg=$('pay-bg').value;
+  let qr='';
+  if(t==='url'){ qr=$('pay-url').value.trim(); if(!req(qr,'a payment URL')) return; }
+  else if(t==='upi'){ const id=$('pay-upi').value.trim(); if(!req(id,'a UPI ID')) return; qr=`upi://pay?pa=${id}`; const n=$('pay-uname').value.trim(),a=$('pay-amt').value.trim(),nt=$('pay-note').value.trim(); if(n) qr+=`&pn=${encodeURIComponent(n)}`; if(a) qr+=`&am=${a}&cu=INR`; if(nt) qr+=`&tn=${encodeURIComponent(nt)}`; }
+  else if(t==='paypal'){ const u=$('pay-pp').value.trim(); if(!req(u,'a PayPal username')) return; qr=`https://paypal.me/${u}`; const a=$('pay-ppamt').value.trim(),c=$('pay-ppcur').value; if(a) qr+=`/${a}${c}`; }
+  else if(t==='crypto'){ const w=$('pay-wallet').value.trim(); if(!req(w,'a wallet address')) return; qr=`${$('pay-coin').value}:${w}`; const a=$('pay-camt').value.trim(); if(a) qr+=`?amount=${a}`; }
+  else if(t==='bank'){ const a=$('pay-bacc').value.trim(); if(!req(a,'an account number')) return; qr=`BANK:${$('pay-bname').value.trim()}\nBANK:${$('pay-bbank').value.trim()}\nACCOUNT:${a}`; if($('pay-brt').value.trim()) qr+=`\nROUTING:${$('pay-brt').value.trim()}`; }
+  buildQR('payment-qr',qr,256,fg,bg,'M');
+  showDL('payment',t.toUpperCase()+' payment QR');
+  $('payment-meta').textContent=t.toUpperCase()+' payment ready';
+}
+ 
+/* ===== TOOL 8: SOCIAL ===== */
+function gSocial() {
+  const bio=$('sl-bio').value.trim(),name=$('sl-name').value.trim();
+  const tw=$('sl-tw').value.trim(),ig=$('sl-ig').value.trim(),li=$('sl-li').value.trim(),yt=$('sl-yt').value.trim(),tt=$('sl-tt').value.trim();
+  let qr=bio;
+  if(!qr){ if(!name&&!tw&&!ig){alert('Enter a bio link or at least one social URL');return;} if(name) qr+=name+'\n'; [['𝕏/Twitter',tw],['Instagram',ig],['LinkedIn',li],['YouTube',yt],['TikTok',tt]].forEach(([l,v])=>{if(v) qr+=`${l}: ${v}\n`;}); qr=qr.trim(); }
+  buildQR('social-qr',qr,parseInt($('sl-size').value),$('sl-fg').value,$('sl-bg').value,'M');
+  showDL('social',bio?'Bio link QR':'Social bundle QR');
+}
+ 
+/* ===== TOOL 9: EMAIL ===== */
+function gEmail() {
+  const to=$('em-to').value.trim(); if(!req(to,'an email address')) return;
+  let qr=`mailto:${to}`;
+  const cc=$('em-cc').value.trim(),bcc=$('em-bcc').value.trim(),sub=$('em-sub').value.trim(),body=$('em-body').value.trim();
+  const params=[];
+  if(cc) params.push('cc='+encodeURIComponent(cc));
+  if(bcc) params.push('bcc='+encodeURIComponent(bcc));
+  if(sub) params.push('subject='+encodeURIComponent(sub));
+  if(body) params.push('body='+encodeURIComponent(body));
+  if(params.length) qr+='?'+params.join('&');
+  buildQR('email-qr',qr,256,$('em-fg').value,$('em-bg').value,'M');
+  showDL('email','Opens mail app pre-filled');
+}
+ 
+/* ===== TOOL 10: SMS ===== */
+function gSMS() {
+  const ph=$('sms-ph').value.trim(); if(!req(ph,'a phone number')) return;
+  const msg=$('sms-msg').value.trim();
+  let qr=`sms:${ph}`;
+  if(msg) qr+=`?body=${encodeURIComponent(msg)}`;
+  buildQR('sms-qr',qr,256,$('sms-fg').value,$('sms-bg').value,'M');
+  // show dl for sms special
+  $('sms-ph-el').style.display='none';
+  const dl=$('sms-dl'); if(dl) dl.classList.add('show');
+}
+ 
+/* ===== TOOL 11: LOCATION ===== */
+function updateLocFields() {
+  const t=$('loc-type').value;
+  ['coords','address','place','w3w'].forEach(x=>{ $('loc-'+x+'-f').style.display='none'; });
+  $('loc-'+{'coords':'coords','address':'address','place':'place','what3words':'w3w'}[t]+'-f').style.display='';
+}
+function getMyLocation() {
+  if(!navigator.geolocation){alert('Geolocation not supported');return;}
+  navigator.geolocation.getCurrentPosition(pos=>{
+    $('loc-lat').value=pos.coords.latitude.toFixed(6);
+    $('loc-lng').value=pos.coords.longitude.toFixed(6);
+    $('loc-type').value='coords'; updateLocFields();
+    alert('Location filled! Click Generate.');
+  },err=>alert('Could not get location: '+err.message));
+}
+function gLocation() {
+  const t=$('loc-type').value,fg=$('loc-fg').value,bg=$('loc-bg').value;
+  let qr='';
+  if(t==='coords'){
+    const lat=$('loc-lat').value.trim(),lng=$('loc-lng').value.trim();
+    if(!req(lat,'latitude')||!req(lng,'longitude')) return;
+    const z=$('loc-zoom').value||'15';
+    qr=`https://www.google.com/maps/search/?api=1&query=${lat},${lng}&zoom=${z}`;
+  } else if(t==='address'){
+    const a=$('loc-addr').value.trim(); if(!req(a,'an address')) return;
+    qr=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}`;
+  } else if(t==='place'){
+    qr=$('loc-url').value.trim(); if(!req(qr,'a Google Maps URL')) return;
+  } else if(t==='what3words'){
+    const w=$('loc-w3w').value.trim(); if(!req(w,'a What3Words address')) return;
+    qr=`https://w3w.co/${w.replace('///','').trim()}`;
+  }
+  buildQR('location-qr',qr,256,fg,bg,'M');
+  showDL('location','Opens Maps app');
+}
+ 
+/* ===== TOOL 12: APP STORE ===== */
+function updateAppFields() {
+  const t=$('app-type').value;
+  $('app-ios-f').style.display=(t==='ios'||t==='both')?'':'none';
+  $('app-android-f').style.display=(t==='android'||t==='both')?'':'none';
+  $('app-smart-f').style.display=(t==='smart')?'':'none';
+}
+function gApp() {
+  const t=$('app-type').value,fg=$('app-fg').value,bg=$('app-bg').value;
+  let qr='';
+  if(t==='smart'){ qr=$('app-smart').value.trim(); if(!req(qr,'a smart link URL')) return; }
+  else if(t==='ios'){ qr=$('app-ios').value.trim(); if(!req(qr,'an App Store URL')) return; }
+  else if(t==='android'){ qr=$('app-android').value.trim(); if(!req(qr,'a Play Store URL')) return; }
+  else if(t==='both'){
+    const ios=$('app-ios').value.trim(),and=$('app-android').value.trim();
+    if(!ios&&!and){alert('Enter at least one store URL');return;}
+    qr='APP LINKS\n';
+    if(ios) qr+=`iOS: ${ios}\n`;
+    if(and) qr+=`Android: ${and}`;
+    qr=qr.trim();
+  }
+  if($('app-promo').value.trim()) qr+=('\n'+$('app-promo').value.trim());
+  buildQR('app-qr',qr,256,fg,bg,'M');
+  showDL('app','App install QR');
+}
+ 
+/* ===== TOOL 13: PDF/FILE ===== */
+function gPDF() {
+  const url=$('pdf-url').value.trim(); if(!req(url,'a file URL')) return;
+  let qr=url;
+  buildQR('pdf-qr',qr,256,$('pdf-fg').value,$('pdf-bg').value,'M');
+  showDL('pdf',$('pdf-title').value.trim()||'Document QR');
+}
+ 
+/* ===== TOOL 14: BULK ===== */
+let bulkQRs=[];
+function gBulk() {
+  const lines=$('bulk-list').value.split('\n').map(l=>l.trim()).filter(l=>l);
+  if(!lines.length){alert('Enter at least one URL or text');return;}
+  const limited=lines.slice(0,10);
+  const size=parseInt($('bulk-size').value)||200;
+  const fg=$('bulk-fg').value,bg=$('bulk-bg').value;
+  const results=$('bulk-results');
+  results.innerHTML='';
+  bulkQRs=[];
+  limited.forEach((line,i)=>{
+    const wrap=document.createElement('div');
+    wrap.style.cssText='text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px';
+    const qrDiv=document.createElement('div');
+    qrDiv.id='bulk-item-'+i;
+    qrDiv.style.cssText='border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.4)';
+    const lbl=document.createElement('div');
+    lbl.style.cssText='font-size:11px;color:var(--muted);max-width:'+size+'px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+    lbl.textContent=(i+1)+'. '+line.substring(0,40)+(line.length>40?'…':'');
+    const dlBtn=document.createElement('button');
+    dlBtn.className='btnX';
+    dlBtn.style.cssText='font-size:11px;padding:5px 10px;border-radius:6px';
+    dlBtn.textContent='⬇ Save';
+    dlBtn.onclick=(()=>{ const idx=i; return ()=>dlBulkItem(idx); })();
+    wrap.appendChild(qrDiv); wrap.appendChild(lbl); wrap.appendChild(dlBtn);
+    results.appendChild(wrap);
+    bulkQRs.push({line,id:'bulk-item-'+i});
+    setTimeout(()=>{ buildQR('bulk-item-'+i,line,size,fg,bg,'M'); },i*80);
+  });
+  $('bulk-count').textContent=`Generated ${limited.length} QR code${limited.length>1?'s':''}${lines.length>10?' (showing first 10)':''}`;
+}
+function dlBulkItem(i) {
+  const canvas=document.querySelector('#bulk-item-'+i+' canvas');
+  if(!canvas){alert('QR not ready');return;}
+  const prefix=$('bulk-prefix').value||'qr-code-';
+  const a=document.createElement('a'); a.download=prefix+(i+1)+'.png'; a.href=canvas.toDataURL('image/png'); a.click();
+}
+function dlAllBulk() {
+  const canvases=document.querySelectorAll('[id^="bulk-item-"] canvas');
+  if(!canvases.length){alert('Generate QR codes first');return;}
+  const prefix=$('bulk-prefix').value||'qr-code-';
+  canvases.forEach((c,i)=>{ setTimeout(()=>{ const a=document.createElement('a'); a.download=prefix+(i+1)+'.png'; a.href=c.toDataURL('image/png'); a.click(); },i*300); });
+}
+function clearBulk() { $('bulk-list').value=''; $('bulk-results').innerHTML='<div style="color:var(--muted);font-size:13px;text-align:center;width:100%;padding:40px 0">Enter URLs above and click Generate All</div>'; $('bulk-count').textContent=''; bulkQRs=[]; }
+ 
+/* ===== CONTACT ===== */
+function submitContact() {
+  if(!$('c-name').value.trim()||!$('c-email').value.trim()||!$('c-msg').value.trim()){alert('Please fill name, email, and message');return;}
+  $('cform').style.display='none'; $('fsuccess').classList.add('show');
+}
+ 
+/* ===== NEW TOOL 15: YOUTUBE ===== */
+function gYouTube() {
+  const url = $('yt-url') ? $('yt-url').value.trim() : '';
+  if (!url) { alert('Please enter a YouTube URL'); return; }
+  const title = $('yt-title') ? $('yt-title').value.trim() : '';
+  const cta   = $('yt-cta')   ? $('yt-cta').value.trim()   : '';
+  const subs  = $('yt-subs')  ? $('yt-subs').value.trim()  : '';
+  let qr = url;
+  if (title || cta || subs) qr = `${url}\n${title}${subs?' | '+subs:''}${cta?'\n'+cta:''}`;
+  buildQR('youtube-qr', qr.trim(), 256, $('yt-fg').value, $('yt-bg').value, 'M');
+  showDL('youtube', 'YouTube QR ready');
+}
+ 
+/* ===== NEW TOOL 16: COUPON ===== */
+function gCoupon() {
+  const brand  = $('cp-brand')  ? $('cp-brand').value.trim()  : '';
+  const code   = $('cp-code')   ? $('cp-code').value.trim()   : '';
+  const offer  = $('cp-offer')  ? $('cp-offer').value.trim()  : '';
+  const expiry = $('cp-expiry') ? $('cp-expiry').value.trim() : '';
+  const cpUrl  = $('cp-url')    ? $('cp-url').value.trim()    : '';
+  const terms  = $('cp-terms')  ? $('cp-terms').value.trim()  : '';
+  if (!code && !offer) { alert('Please enter a coupon code or offer'); return; }
+  let qr = cpUrl || '';
+  if (!cpUrl) {
+    qr = `COUPON\n`;
+    if (brand)  qr += `Brand: ${brand}\n`;
+    if (code)   qr += `Code: ${code}\n`;
+    if (offer)  qr += `Offer: ${offer}\n`;
+    if (expiry) qr += `Valid till: ${expiry}\n`;
+    if (terms)  qr += `T&C: ${terms}`;
+    qr = qr.trim();
+  }
+  buildQR('coupon-qr', qr, 256, $('cp-fg').value, $('cp-bg').value, 'M');
+  showDL('coupon', code ? `Code: ${code}` : 'Coupon QR ready');
+}
+ 
+/* ===== NEW TOOL 17: CRYPTO WALLET ===== */
+function gCrypto() {
+  const addr  = $('cw-addr')  ? $('cw-addr').value.trim()  : '';
+  const coin  = $('cw-coin')  ? $('cw-coin').value        : 'bitcoin';
+  const amt   = $('cw-amt')   ? $('cw-amt').value.trim()  : '';
+  const label = $('cw-label') ? $('cw-label').value.trim() : '';
+  const msg   = $('cw-msg')   ? $('cw-msg').value.trim()  : '';
+  if (!addr) { alert('Please enter a wallet address'); return; }
+  let qr = `${coin}:${addr}`;
+  const params = [];
+  if (amt)   params.push(`amount=${amt}`);
+  if (label) params.push(`label=${encodeURIComponent(label)}`);
+  if (msg)   params.push(`message=${encodeURIComponent(msg)}`);
+  if (params.length) qr += '?' + params.join('&');
+  buildQR('crypto-qr', qr, 256, $('cw-fg').value, $('cw-bg').value, 'H');
+  showDL('crypto', coin.charAt(0).toUpperCase()+coin.slice(1)+' wallet QR');
+  const m = $('crypto-meta'); if(m) m.textContent = coin.charAt(0).toUpperCase()+coin.slice(1)+' receive address';
+}
+ 
+/* ===== NEW TOOL 18: REVIEW ===== */
+function gReview() {
+  const url    = $('rv-url')    ? $('rv-url').value.trim()    : '';
+  const biz    = $('rv-biz')    ? $('rv-biz').value.trim()    : '';
+  const cta    = $('rv-cta')    ? $('rv-cta').value.trim()    : '';
+  const thanks = $('rv-thanks') ? $('rv-thanks').value.trim() : '';
+  if (!url) { alert('Please enter a review page URL'); return; }
+  let qr = url;
+  // If there's CTA text, build a richer string (only if no real URL redirect tool needed)
+  buildQR('review-qr', qr, 256, $('rv-fg').value, $('rv-bg').value, 'M');
+  showDL('review', biz ? biz + ' Review QR' : 'Review QR ready');
+}
+ 
+/* ===== NEW TOOL 19: ZOOM/MEETING ===== */
+function gZoom() {
+  const url  = $('zm-url')  ? $('zm-url').value.trim()  : '';
+  const id   = $('zm-id')   ? $('zm-id').value.trim()   : '';
+  const pass = $('zm-pass') ? $('zm-pass').value.trim() : '';
+  if (!url && !id) { alert('Please enter a meeting URL or ID'); return; }
+  let qr = url || '';
+  if (!url) {
+    const platform = $('zm-platform') ? $('zm-platform').value : 'Zoom';
+    const title    = $('zm-title')    ? $('zm-title').value.trim() : '';
+    const date     = $('zm-date')     ? $('zm-date').value.trim()  : '';
+    const time     = $('zm-time')     ? $('zm-time').value.trim()  : '';
+    const host     = $('zm-host')     ? $('zm-host').value.trim()  : '';
+    qr = `${platform} Meeting\n`;
+    if (title) qr += `${title}\n`;
+    if (id)    qr += `ID: ${id}\n`;
+    if (pass)  qr += `Password: ${pass}\n`;
+    if (date)  qr += `${date}${time?' '+time:''}\n`;
+    if (host)  qr += `Host: ${host}`;
+    qr = qr.trim();
+  }
+  buildQR('zoom-qr', qr, 256, $('zm-fg').value, $('zm-bg').value, 'M');
+  showDL('zoom', 'Meeting QR ready');
+}
+ 
+/* ===== NEW TOOL 20: PRODUCT ===== */
+function gProduct() {
+  const pUrl    = $('pr-url')     ? $('pr-url').value.trim()     : '';
+  const name    = $('pr-name')    ? $('pr-name').value.trim()    : '';
+  const brand   = $('pr-brand')   ? $('pr-brand').value.trim()   : '';
+  const sku     = $('pr-sku')     ? $('pr-sku').value.trim()     : '';
+  const price   = $('pr-price')   ? $('pr-price').value.trim()   : '';
+  const mfg     = $('pr-mfg')     ? $('pr-mfg').value.trim()     : '';
+  const exp     = $('pr-exp')     ? $('pr-exp').value.trim()     : '';
+  const support = $('pr-support') ? $('pr-support').value.trim() : '';
+  if (!name && !pUrl) { alert('Please enter a product name or URL'); return; }
+  let qr = pUrl || '';
+  if (!pUrl) {
+    qr = `PRODUCT\n`;
+    if (brand)   qr += `Brand: ${brand}\n`;
+    if (name)    qr += `Name: ${name}\n`;
+    if (sku)     qr += `SKU: ${sku}\n`;
+    if (price)   qr += `MRP: ${price}\n`;
+    if (mfg)     qr += `Mfg: ${mfg}\n`;
+    if (exp)     qr += `Expiry: ${exp}\n`;
+    if (support) qr += `Support: ${support}`;
+    qr = qr.trim();
+  }
+  buildQR('product-qr', qr, 256, $('pr-fg').value, $('pr-bg').value, 'H');
+  showDL('product', name ? name + ' QR' : 'Product QR ready');
+}
+
+/* ===== NEW TOOL: COLOR PALETTE ===== */
+function gColorPalette() {
+  const base = $('cl-base').value;
+  const type = $('cl-type').value;
+  const root = document.getElementById('cl-preview');
+  root.innerHTML = '';
+  try {
+    const hex = base.replace('#','');
+    const r = parseInt(hex.slice(0,2),16), g = parseInt(hex.slice(2,4),16), b = parseInt(hex.slice(4,6),16);
+    const hsl = rgbToHsl(r,g,b);
+    let offsets = [];
+    if(type==='analogous') offsets=[-30,-15,0,15,30];
+    else if(type==='complementary') offsets=[0,180];
+    else if(type==='triadic') offsets=[0,120,240];
+    offsets.forEach(o=>{
+      const c = hslToRgb((hsl.h + o + 360)%360, hsl.s, hsl.l);
+      const hexc = rgbToHex(c.r,c.g,c.b);
+      const card = document.createElement('div');
+      card.style.cssText='width:100%;padding:12px;border-radius:8px;margin-bottom:6px;background:'+hexc+';color:'+((c.r*0.299+c.g*0.587+c.b*0.114)>186?'#000':'#fff')+';font-weight:700';
+      card.textContent=hexc;
+      root.appendChild(card);
+    });
+  } catch (e) {
+    root.textContent = 'Invalid base color';
+  }
+}
+
+function rgbToHsl(r,g,b){ r/=255;g/=255;b/=255; const max=Math.max(r,g,b),min=Math.min(r,g,b); let h,s,l=(max+min)/2; if(max===min){h=s=0;}else{const d=max-min; s=l>0.5?d/(2-max-min):d/(max+min); switch(max){case r:h=(g-b)/d+(g<b?6:0);break;case g:h=(b-r)/d+2;break;case b:h=(r-g)/d+4;break;}h/=6;} return {h:h*360,s,l}; }
+function hslToRgb(h,s,l){ let r,g,b; h/=360; if(s===0){r=g=b=l;}else{const q=l<0.5?l*(1+s):l+s-l*s; const p=2*l-q; r=hue2rgb(p,q,h+1/3); g=hue2rgb(p,q,h); b=hue2rgb(p,q,h-1/3);} return {r:Math.round(r*255),g:Math.round(g*255),b:Math.round(b*255)};}
+function hue2rgb(p,q,t){ if(t<0)t+=1; if(t>1)t-=1; if(t<1/6)return p+(q-p)*6*t; if(t<1/2)return q; if(t<2/3)return p+(q-p)*(2/3-t)*6; return p; }
+function rgbToHex(r,g,b){ const to=(x)=>('0'+x.toString(16)).slice(-2); return '#'+to(r)+to(g)+to(b); }
+
+/* ===== NEW TOOL: TEXT SHORTENER ===== */
+function gShorten(){
+  const inp=$('ts-input').value.trim(); if(!inp){alert('Enter text to shorten');return;}
+  const limit=parseInt($('ts-limit').value,10)||120;
+  const out=$('ts-output');
+  if(inp.length<=limit){ out.textContent='Text is within limit. No change needed.\n\n'+inp; return; }
+  out.textContent=inp.slice(0,limit).trim() + '…';
+}
+
+/* ===== NEW TOOL: JSON FORMATTER ===== */
+function gJSONFormat(){
+  const raw = $('jf-input').value.trim();
+  const out = $('jf-output');
+  if(!raw){ out.textContent='Enter JSON here'; return; }
+  try{ const parsed = JSON.parse(raw); out.textContent = JSON.stringify(parsed, null, 2); }
+  catch(err){ out.textContent='Invalid JSON: '+err.message; }
+}
+
+function clr(pfx){
+  hideDL(pfx);
+  if(pfx==='color'){ $('cl-preview').innerHTML=''; }
+  else if(pfx==='shorten'){ $('ts-input').value=''; $('ts-limit').value='120'; $('ts-output').innerHTML=''; }
+  else if(pfx==='json'){ $('jf-input').value=''; $('jf-output').innerHTML=''; }
+}
+
+/* ===== FAQ TOGGLE ===== */
+function toggleFaq(el) {
+  const ans  = el.querySelector('.faq-a');
+  const icon = el.querySelector('.faq-icon');
+  const isOpen = ans.classList.contains('open');
+  // close all
+  document.querySelectorAll('.faq-a').forEach(a=>a.classList.remove('open'));
+  document.querySelectorAll('.faq-icon').forEach(ic=>ic.textContent='+');
+  if (!isOpen) { ans.classList.add('open'); icon.textContent='−'; }
+}
+ 
+/* ===== NAV ===== */
+function toggleMenu(){ $('mobnav').classList.toggle('open'); }
+function closeMenu(){ $('mobnav').classList.remove('open'); }
+window.addEventListener('scroll',()=>{ $('nav').style.background=window.scrollY>60?'rgba(4,6,13,.98)':'rgba(4,6,13,.8)'; });
+ 
+/* ===== SCROLL REVEAL ===== */
+const ro=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in-view');
+      e.target.querySelectorAll('.fc,.pc,.ssc,.step').forEach((c,i)=>{ c.style.transitionDelay=(i*65)+'ms'; c.classList.add('reveal','in-view'); });
+    }
+  });
+},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+ 
+/* ===== ABOUT QR DECO ===== */
+const ap=[1,1,1,1,1,1,1,0,1,1,1,0,0,0,0,0,1,0,0,1,1,0,1,1,1,0,1,0,1,0,1,0,1,1,1,0,1,1,0,1,1,0,1,1,1,0,1,0,1,1,1,0,0,0,0,0,1,1,0,0,1,1,1,1,1,1,1,0,1];
+const aqe=document.getElementById("aboutqr");
+if(aqe) ap.forEach(v=>{const d=document.createElement("div");d.style.background=v?"#1a1a2e":"transparent";aqe.appendChild(d);});
+ 
+/* ===== INIT ===== */
+updatePayFields();
+updateLocFields();
+updateAppFields();
+renderTemplates("All");
+</script>
+</body>
+</html>
